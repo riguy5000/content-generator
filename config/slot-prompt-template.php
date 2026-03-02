@@ -29,7 +29,13 @@ Service Area: {service_area}
 Target keyword: "{focus_keyword}"
 Page title: {page_title}
 
-For each block below, generate the specified content slots. Follow these rules:
+CRITICAL: This page is specifically about "{focus_keyword}". ALL content must be relevant to this topic.
+- Every heading, description, and paragraph MUST relate to "{focus_keyword}" — not generic business content
+- Adapt each block's purpose to fit this topic. For example, if the keyword is "ring sizing guide" and the block is "mission statement", write about the business's commitment to perfect ring sizing — NOT a generic company mission
+- The ai_hint for each slot describes the block's general purpose. Reinterpret that purpose through the lens of "{focus_keyword}"
+- Think of this as a landing page designed to rank for "{focus_keyword}" in search engines
+
+Additional rules:
 - Naturally incorporate the target keyword where appropriate (do NOT force it into every slot)
 - Respect the max_length character limits strictly (this is the DESKTOP limit)
 - Each slot also has a mobile_max_length — front-load the most important information within this shorter limit, as mobile shows fewer characters
