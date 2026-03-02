@@ -114,9 +114,14 @@ class BulkPublishService {
 			$slot_content = [];
 		}
 
+		// Bail if AI generation returned nothing.
+		if ( empty( $slot_content ) ) {
+			return [ 'success' => false, 'message' => "AI content generation returned empty results for \"{$keyword}\"." ];
+		}
+
 		// Post-generation auto-fix + validation (if ValidationService available).
 		$validation_issues = [];
-		if ( $this->validation_service && ! empty( $slot_content ) ) {
+		if ( $this->validation_service ) {
 			// Auto-fix: truncate over-limit slots where over_limit_action = 'truncate'.
 			$fix_result   = $this->validation_service->autoFix( $slot_content, $block_order, $template_id );
 			$slot_content = $fix_result['fixed'];
