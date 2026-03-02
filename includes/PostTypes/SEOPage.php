@@ -26,6 +26,10 @@ class SEOPage {
 	 * @return void
 	 */
 	public function register(): void {
+		// Rewrite Preview link to point to Next.js frontend.
+		add_filter( 'preview_post_link', array( $this, 'rewritePreviewLink' ), 10, 2 );
+		add_filter( 'post_type_link', array( $this, 'rewriteViewLink' ), 10, 2 );
+
 		$labels = array(
 			'name'                  => _x( 'SEO Pages', 'Post Type General Name', 'seo-generator' ),
 			'singular_name'         => _x( 'SEO Page', 'Post Type Singular Name', 'seo-generator' ),
@@ -109,5 +113,54 @@ class SEOPage {
 		);
 
 		register_post_type( self::POST_TYPE, $args );
+	}
+
+	/**
+	 * Rewrite the Preview link for seo-page posts to the Next.js frontend URL.
+	 *
+	 * @param string   $preview_link Default WP preview URL.
+	 * @param \WP_Post $post         The post object.
+	 * @return string
+	 */
+	public function rewritePreviewLink( string $preview_link, \WP_Post $post ): string {
+		if ( self::POST_TYPE !== $post->post_type ) {
+			return $preview_link;
+		}
+
+		$base_url = $this->getNextJsBaseUrl();
+		if ( empty( $base_url ) ) {
+			return $preview_link;
+		}
+
+		return trailingslashit( $base_url ) . $post->post_name;
+	}
+
+	/**
+	 * Rewrite the View link for seo-page posts to the Next.js frontend URL.
+	 *
+	 * @param string   $post_link Default permalink.
+	 * @param \WP_Post $post      The post object.
+	 * @return string
+	 */
+	public function rewriteViewLink( string $post_link, \WP_Post $post ): string {
+		if ( self::POST_TYPE !== $post->post_type ) {
+			return $post_link;
+		}
+
+		$base_url = $this->getNextJsBaseUrl();
+		if ( empty( $base_url ) ) {
+			return $post_link;
+		}
+
+		return trailingslashit( $base_url ) . $post->post_name;
+	}
+
+	/**
+	 * Get the Next.js base URL from options.
+	 *
+	 * @return string
+	 */
+	private function getNextJsBaseUrl(): string {
+		return rtrim( get_option( 'seo_nextjs_preview_url', '' ), '/' );
 	}
 }
