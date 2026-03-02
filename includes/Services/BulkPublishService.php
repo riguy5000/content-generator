@@ -161,6 +161,12 @@ class BulkPublishService {
 
 		if ( $result['success'] ) {
 			$result['slug'] = $slug;
+
+			// Create a WordPress seo-page post so it appears in the admin list.
+			$post_id = $this->createWordPressPost( $keyword, $slug, $page_template, $slot_content, $metadata, $template_id );
+			if ( $post_id ) {
+				$result['post_id'] = $post_id;
+			}
 		}
 
 		if ( ! empty( $validation_issues ) ) {
@@ -168,6 +174,73 @@ class BulkPublishService {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Create a WordPress seo-page post to track the published dynamic page.
+	 *
+	 * @param string     $keyword       Focus keyword (used as title).
+	 * @param string     $slug          URL slug.
+	 * @param string     $page_template Template slug.
+	 * @param array      $slot_content  AI-generated slot content.
+	 * @param array|null $metadata      SEO metadata.
+	 * @param int|null   $template_id   Template ID.
+	 * @return int|false Post ID on success, false on failure.
+	 */
+	private function createWordPressPost( string $keyword, string $slug, string $page_template, array $slot_content, ?array $metadata, ?int $template_id ): int|false {
+		// Check if a post with this slug already exists.
+		$existing = get_page_by_path( $slug, OBJECT, 'seo-page' );
+		if ( $existing ) {
+			// Update existing post meta and return its ID.
+			update_post_meta( $existing->ID, '_seo_dynamic_slug', $slug );
+			update_post_meta( $existing->ID, '_seo_page_template', $page_template );
+			if ( $template_id ) {
+				update_post_meta( $existing->ID, '_seo_template_id', $template_id );
+			}
+			if ( $metadata ) {
+				if ( ! empty( $metadata['title'] ) ) {
+					update_post_meta( $existing->ID, '_seo_meta_title', $metadata['title'] );
+				}
+				if ( ! empty( $metadata['description'] ) ) {
+					update_post_meta( $existing->ID, '_seo_meta_description', $metadata['description'] );
+				}
+			}
+			return $existing->ID;
+		}
+
+		$title = ucwords( $keyword );
+
+		$post_data = [
+			'post_type'   => 'seo-page',
+			'post_status' => 'publish',
+			'post_title'  => $title,
+			'post_name'   => $slug,
+			'post_author' => get_current_user_id() ?: 1,
+		];
+
+		$post_id = wp_insert_post( $post_data, true );
+
+		if ( is_wp_error( $post_id ) ) {
+			error_log( "[SEO Generator] Failed to create WP post for '{$keyword}': " . $post_id->get_error_message() );
+			return false;
+		}
+
+		// Store metadata on the post for reference.
+		update_post_meta( $post_id, '_seo_dynamic_slug', $slug );
+		update_post_meta( $post_id, '_seo_page_template', $page_template );
+		if ( $template_id ) {
+			update_post_meta( $post_id, '_seo_template_id', $template_id );
+		}
+		if ( $metadata ) {
+			if ( ! empty( $metadata['title'] ) ) {
+				update_post_meta( $post_id, '_seo_meta_title', $metadata['title'] );
+			}
+			if ( ! empty( $metadata['description'] ) ) {
+				update_post_meta( $post_id, '_seo_meta_description', $metadata['description'] );
+			}
+		}
+
+		return $post_id;
 	}
 
 	/**
