@@ -80,7 +80,8 @@ class ValidationService {
 			// Max length check.
 			if ( $max_length > 0 && mb_strlen( $value ) > $max_length ) {
 				$action   = $slot_def['over_limit_action'] ?? 'truncate';
-				$severity = $action === 'flag' ? 'warning' : 'error';
+				// 'truncate' should already be handled by autoFix; 'flag' and 'regenerate' are warnings.
+				$severity = 'warning';
 
 				$issues[] = new ValidationIssue(
 					$block_id,

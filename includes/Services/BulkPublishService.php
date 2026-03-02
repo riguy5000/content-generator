@@ -114,15 +114,29 @@ class BulkPublishService {
 			$slot_content = [];
 		}
 
-		// Post-generation validation (if ValidationService available).
+		// Post-generation auto-fix + validation (if ValidationService available).
 		$validation_issues = [];
 		if ( $this->validation_service && ! empty( $slot_content ) ) {
+			// Auto-fix: truncate over-limit slots where over_limit_action = 'truncate'.
+			$fix_result   = $this->validation_service->autoFix( $slot_content, $block_order, $template_id );
+			$slot_content = $fix_result['fixed'];
+
+			// Validate the fixed content.
 			$validation_result = $this->validation_service->validatePage(
 				$slot_content,
 				$block_order,
 				$template_id,
 				$keyword
 			);
+
+			if ( $validation_result->hasErrors() ) {
+				return [
+					'success'           => false,
+					'message'           => 'Validation failed: content violates block rules.',
+					'validation_issues' => $validation_result->toArray()['issues'],
+				];
+			}
+
 			if ( ! empty( $validation_result->issues ) ) {
 				$validation_issues = $validation_result->toArray()['issues'];
 			}
