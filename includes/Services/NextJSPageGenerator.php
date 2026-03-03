@@ -521,10 +521,33 @@ class NextJSPageGenerator {
 		// Only wrappers + metadata differ (come from DB templates).
 		$base = $this->generateBlockRegistry();
 
-		// Replace the pageWrappers and pageMetadata sections with DB template data.
-		$wrappers = [];
-		$meta_entries = [];
+		// Default wrapper for DB templates that don't specify one.
+		$default_wrapper_class = 'flex flex-col gap-[120px] max-[1439px]:gap-[80px] max-md:gap-[60px]';
 
+		// Start with config template wrappers + metadata (from base).
+		$wrappers = [];
+		foreach ( $this->getPages() as $slug => $page ) {
+			$open = $page['wrapper_open'] ?? '';
+			if ( ! empty( $open ) && preg_match( "/className='([^']*)'/", $open, $m ) ) {
+				$wrappers[] = "  '{$slug}': '{$m[1]}'";
+			} else {
+				$wrappers[] = "  {$slug}: null";
+			}
+		}
+
+		$meta_entries = [];
+		foreach ( $this->getPages() as $slug => $page ) {
+			$meta = $page['default_metadata'] ?? null;
+			if ( $meta ) {
+				$title = addslashes( $meta['title'] ?? '' );
+				$desc  = addslashes( $meta['description'] ?? '' );
+				$meta_entries[] = "  {$slug}: { title: '{$title}', description: '{$desc}' }";
+			} else {
+				$meta_entries[] = "  {$slug}: null";
+			}
+		}
+
+		// Add DB template wrappers + metadata.
 		foreach ( $db_templates as $template ) {
 			$slug    = $template['slug'];
 			$wrapper = $template['wrapper_config'] ?? [];
@@ -533,7 +556,8 @@ class NextJSPageGenerator {
 			if ( ! empty( $open ) && preg_match( "/className='([^']*)'/", $open, $m ) ) {
 				$wrappers[] = "  '{$slug}': '{$m[1]}'";
 			} else {
-				$wrappers[] = "  '{$slug}': null";
+				// Apply default wrapper for DB templates without explicit config.
+				$wrappers[] = "  '{$slug}': '{$default_wrapper_class}'";
 			}
 
 			$meta = $template['default_metadata'] ?? null;
@@ -546,7 +570,7 @@ class NextJSPageGenerator {
 			}
 		}
 
-		// Replace the wrappers section in the base output.
+		// Build the replaced sections.
 		$new_wrappers = "export const pageWrappers: Record<string, string | null> = {\n"
 			. implode( ",\n", $wrappers ) . ",\n};\n";
 		$new_metadata = "export const pageMetadata: Record<string, { title: string; description: string } | null> = {\n"
