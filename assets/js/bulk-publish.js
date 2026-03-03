@@ -217,20 +217,42 @@
   function renderResults(data) {
     $('#step-results').slideDown();
 
-    const bgColor = data.failed > 0 ? '#fff3cd' : '#d1e7dd';
-    $('#results-summary')
-      .css('background', bgColor)
-      .html(
-        '<strong>' + data.succeeded + '</strong> pages published successfully.' +
-        (data.failed > 0 ? ' <strong>' + data.failed + '</strong> failed.' : '')
-      );
+    let bgColor = '#d1e7dd';
+    if (data.failed > 0) bgColor = '#fff3cd';
+    if (data.flagged > 0 && data.failed === 0) bgColor = '#fff3cd';
+
+    let summaryHtml = '<strong>' + data.succeeded + '</strong> pages published successfully.';
+    if (data.failed > 0) summaryHtml += ' <strong>' + data.failed + '</strong> failed.';
+    if (data.flagged > 0) summaryHtml += ' <strong style="color:#856404">' + data.flagged + '</strong> with validation warnings.';
+
+    $('#results-summary').css('background', bgColor).html(summaryHtml);
 
     const $tbody = $('#results-tbody').empty();
     if (!data.results) return;
 
     data.results.forEach(function (r) {
-      const statusClass = r.success ? 'color: #0a7c3e' : 'color: #d63638';
-      const statusIcon = r.success ? '&#10003;' : '&#10007;';
+      const hasWarnings = r.validation_issues && r.validation_issues.length > 0;
+      let statusClass, statusIcon;
+      if (!r.success) {
+        statusClass = 'color: #d63638';
+        statusIcon = '&#10007;';
+      } else if (hasWarnings) {
+        statusClass = 'color: #856404';
+        statusIcon = '&#9888;';
+      } else {
+        statusClass = 'color: #0a7c3e';
+        statusIcon = '&#10003;';
+      }
+
+      let messageHtml = escapeHtml(r.message);
+      if (hasWarnings) {
+        messageHtml += '<div style="margin-top:4px;font-size:12px;color:#856404">';
+        r.validation_issues.forEach(function (issue) {
+          messageHtml += '<div>&#9888; <strong>' + escapeHtml(issue.block_id) + '.' + escapeHtml(issue.slot_name) +
+            '</strong>: ' + escapeHtml(issue.message) + ' <em>(' + escapeHtml(issue.rule) + ')</em></div>';
+        });
+        messageHtml += '</div>';
+      }
 
       $tbody.append(
         '<tr>' +
@@ -239,7 +261,7 @@
           ? '<a href="' + siteUrl + '/' + encodeURI(r.slug) + '" target="_blank" rel="noopener"><code>/' + escapeHtml(r.slug) + '</code></a>'
           : '<code>/' + escapeHtml(r.slug) + '</code>') + '</td>' +
         '<td style="' + statusClass + '">' + statusIcon + '</td>' +
-        '<td>' + escapeHtml(r.message) + '</td>' +
+        '<td>' + messageHtml + '</td>' +
         '</tr>'
       );
     });

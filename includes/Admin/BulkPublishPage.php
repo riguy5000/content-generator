@@ -242,14 +242,23 @@ class BulkPublishPage {
 		$succeeded = 0;
 		$failed    = 0;
 
+		$flagged = 0;
+
 		foreach ( $rows as $row ) {
 			$result = $bulk_service->processRow( $row, $global_context );
-			$results[] = [
+			$row_result = [
 				'keyword' => $row['keyword'],
 				'slug'    => $row['slug'] ?? sanitize_title( $row['keyword'] ),
 				'success' => $result['success'],
 				'message' => $result['message'],
 			];
+
+			if ( ! empty( $result['validation_issues'] ) ) {
+				$row_result['validation_issues'] = $result['validation_issues'];
+				$flagged++;
+			}
+
+			$results[] = $row_result;
 
 			if ( $result['success'] ) {
 				$succeeded++;
@@ -265,11 +274,17 @@ class BulkPublishPage {
 		}
 		delete_transient( 'bulk_publish_csv_path' );
 
+		$summary = sprintf( '%d pages published, %d failed.', $succeeded, $failed );
+		if ( $flagged > 0 ) {
+			$summary .= sprintf( ' %d page(s) have validation warnings — check details below.', $flagged );
+		}
+
 		wp_send_json_success( [
-			'message'   => sprintf( '%d pages published, %d failed.', $succeeded, $failed ),
+			'message'   => $summary,
 			'results'   => $results,
 			'succeeded' => $succeeded,
 			'failed'    => $failed,
+			'flagged'   => $flagged,
 		] );
 	}
 
