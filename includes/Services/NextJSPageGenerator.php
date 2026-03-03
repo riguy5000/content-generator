@@ -111,8 +111,8 @@ class NextJSPageGenerator {
 			'original_path'    => '',
 			'preview_route'    => $wrapper['preview_route'] ?? '/preview',
 			'use_client'       => ! empty( $wrapper['use_client'] ),
-			'wrapper_open'     => $wrapper['wrapper_open'] ?? '',
-			'wrapper_close'    => $wrapper['wrapper_close'] ?? '',
+			'wrapper_open'     => $wrapper['wrapper_open'] ?: "<div className='flex flex-col gap-[120px] max-[1439px]:gap-[80px] max-md:gap-[60px]'>",
+			'wrapper_close'    => $wrapper['wrapper_close'] ?: '</div>',
 			'default_order'    => $template['block_order'] ?? [],
 			'default_metadata' => $template['default_metadata'] ?? null,
 		];
