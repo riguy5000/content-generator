@@ -780,6 +780,12 @@ body.folded #template-builder-app.wrap {
 	outline: none;
 }
 
+.tb-override-input.tb-override-changed {
+	border-color: #CA9652;
+	background: #fdf6eb;
+	box-shadow: 0 0 0 1px rgba(202, 150, 82, 0.3);
+}
+
 .tb-override-actions {
 	margin-top: 10px;
 	display: flex;

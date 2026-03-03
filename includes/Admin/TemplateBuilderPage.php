@@ -473,6 +473,7 @@ class TemplateBuilderPage {
 
 		$rule_service = $this->getBlockRuleService();
 		$rules        = $rule_service->getResolvedRules( $block_id, $template_id ?: null );
+		$defaults     = $rule_service->getResolvedRules( $block_id, null );
 
 		$override_repo = new TemplateBlockOverrideRepository();
 		$has_override  = false;
@@ -483,6 +484,7 @@ class TemplateBuilderPage {
 
 		wp_send_json_success( [
 			'rules'        => $rules,
+			'defaults'     => $defaults,
 			'has_override' => $has_override,
 		] );
 	}

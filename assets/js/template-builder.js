@@ -794,8 +794,10 @@
 				}
 
 				var rules = resp.data.rules || {};
+				var defaults = resp.data.defaults || {};
 				var hasOverride = resp.data.has_override || false;
 				var slots = rules.content_slots || {};
+				var defaultSlots = defaults.content_slots || {};
 
 				var html = '<div class="tb-override-header">' +
 					( hasOverride
@@ -807,17 +809,25 @@
 				html += '<div class="tb-override-slots">';
 				for ( var slotName in slots ) {
 					var slot = slots[ slotName ];
+					var defSlot = defaultSlots[ slotName ] || {};
+
+					function fieldClass( key ) {
+						var cur = String( slot[ key ] || '' );
+						var def = String( defSlot[ key ] || '' );
+						return cur !== def ? ' tb-override-changed' : '';
+					}
+
 					html += '<div class="tb-override-slot">' +
 						'<label class="tb-override-slot-label">' + esc( slotName ) + '</label>' +
 						'<div class="tb-override-fields">' +
 							'<label><small>Max Length</small>' +
-								'<input type="number" class="tb-override-input" data-slot="' + esc( slotName ) + '" data-key="max_length" value="' + ( slot.max_length || '' ) + '">' +
+								'<input type="number" class="tb-override-input' + fieldClass( 'max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="max_length" data-default="' + ( defSlot.max_length || '' ) + '" value="' + ( slot.max_length || '' ) + '">' +
 							'</label>' +
 							'<label><small>Mobile Max</small>' +
-								'<input type="number" class="tb-override-input" data-slot="' + esc( slotName ) + '" data-key="mobile_max_length" value="' + ( slot.mobile_max_length || '' ) + '">' +
+								'<input type="number" class="tb-override-input' + fieldClass( 'mobile_max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="mobile_max_length" data-default="' + ( defSlot.mobile_max_length || '' ) + '" value="' + ( slot.mobile_max_length || '' ) + '">' +
 							'</label>' +
 							'<label><small>Over Limit</small>' +
-								'<select class="tb-override-input" data-slot="' + esc( slotName ) + '" data-key="over_limit_action">' +
+								'<select class="tb-override-input' + fieldClass( 'over_limit_action' ) + '" data-slot="' + esc( slotName ) + '" data-key="over_limit_action" data-default="' + ( defSlot.over_limit_action || 'truncate' ) + '">' +
 									'<option value="truncate"' + ( slot.over_limit_action === 'truncate' ? ' selected' : '' ) + '>Truncate</option>' +
 									'<option value="flag"' + ( slot.over_limit_action === 'flag' ? ' selected' : '' ) + '>Flag</option>' +
 								'</select>' +
@@ -833,6 +843,17 @@
 				'</div>';
 
 				panel.innerHTML = html;
+
+				// Live highlight: toggle class as user edits fields.
+				panel.querySelectorAll( '.tb-override-input' ).forEach( function ( input ) {
+					function updateHighlight() {
+						var cur = String( input.value );
+						var def = String( input.dataset.default || '' );
+						input.classList.toggle( 'tb-override-changed', cur !== def );
+					}
+					input.addEventListener( 'input', updateHighlight );
+					input.addEventListener( 'change', updateHighlight );
+				} );
 			} );
 	}
 
