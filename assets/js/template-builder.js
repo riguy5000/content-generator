@@ -513,6 +513,9 @@
 				customResPanel.style.display = device === 'custom' ? '' : 'none';
 			}
 
+			// Clear inline styles left by custom/desktop before switching.
+			resetDeviceInlineStyles();
+
 			if ( device === 'desktop' ) {
 				setTimeout( updateDesktopScale, 50 );
 			} else if ( device === 'custom' ) {
@@ -522,6 +525,18 @@
 			}
 		} );
 	} );
+
+	function resetDeviceInlineStyles() {
+		var screen = previewContainer ? previewContainer.querySelector( '.device-screen' ) : null;
+		if ( screen ) {
+			screen.style.width = '';
+			screen.style.transform = '';
+		}
+		if ( previewIframe ) {
+			previewIframe.style.minHeight = '';
+		}
+		previewContainer.style.minHeight = '';
+	}
 
 	function applyCustomResolution() {
 		var w = parseInt( customWidthInput ? customWidthInput.value : 1024, 10 ) || 1024;
