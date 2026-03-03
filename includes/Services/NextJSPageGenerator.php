@@ -547,9 +547,13 @@ class NextJSPageGenerator {
 			}
 		}
 
-		// Add DB template wrappers + metadata.
+		// Add DB template wrappers + metadata (skip slugs already in config).
+		$config_slugs = array_keys( $this->getPages() );
 		foreach ( $db_templates as $template ) {
 			$slug    = $template['slug'];
+			if ( in_array( $slug, $config_slugs, true ) ) {
+				continue;
+			}
 			$wrapper = $template['wrapper_config'] ?? [];
 			$open    = $wrapper['wrapper_open'] ?? '';
 
