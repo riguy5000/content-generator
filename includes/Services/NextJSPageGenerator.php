@@ -662,7 +662,32 @@ class NextJSPageGenerator {
 	 */
 	public function generateDynamicPageClientComponent(): string {
 		$out  = "'use client';\n\n";
+		$out .= "import React from 'react';\n";
 		$out .= "import { blockRegistry, pageWrappers } from '@/lib/block-registry';\n\n";
+		$out .= "const ACCENT_COLOR = '#CA9652';\n\n";
+		$out .= "function renderStyledText(text: string): React.ReactNode {\n";
+		$out .= "  if (!text.includes('|')) return text;\n";
+		$out .= "  const parts = text.split('|').map(s => s.trim()).filter(Boolean);\n";
+		$out .= "  if (parts.length <= 1) return text;\n";
+		$out .= "  return (\n";
+		$out .= "    <>\n";
+		$out .= "      {parts.map((part, i) =>\n";
+		$out .= "        i % 2 === 1\n";
+		$out .= "          ? <span key={i} style={{ color: ACCENT_COLOR }}>{part} </span>\n";
+		$out .= "          : <React.Fragment key={i}>{part} </React.Fragment>\n";
+		$out .= "      )}\n";
+		$out .= "    </>\n";
+		$out .= "  );\n";
+		$out .= "}\n\n";
+		$out .= "function processSlots(slots: Record<string, string>): Record<string, React.ReactNode> {\n";
+		$out .= "  const processed: Record<string, React.ReactNode> = {};\n";
+		$out .= "  for (const [key, value] of Object.entries(slots)) {\n";
+		$out .= "    processed[key] = typeof value === 'string' && value.includes('|')\n";
+		$out .= "      ? renderStyledText(value)\n";
+		$out .= "      : value;\n";
+		$out .= "  }\n";
+		$out .= "  return processed;\n";
+		$out .= "}\n\n";
 		$out .= "interface DynamicPageProps {\n";
 		$out .= "  blocks: string[];\n";
 		$out .= "  pageTemplate: string;\n";
@@ -674,7 +699,7 @@ class NextJSPageGenerator {
 		$out .= "    const entry = blockRegistry[blockId];\n";
 		$out .= "    if (!entry) return null;\n";
 		$out .= "    const { Component, props } = entry;\n";
-		$out .= "    const slots = slotContent[blockId] || {};\n";
+		$out .= "    const slots = processSlots(slotContent[blockId] || {});\n";
 		$out .= "    return <Component key={`\${blockId}-\${i}`} {...props} {...slots} />;\n";
 		$out .= "  });\n\n";
 		$out .= "  if (wrapperClass) {\n";

@@ -50,6 +50,16 @@ Additional rules:
 - Descriptions should be informative and persuasive
 - CTA text should be action-oriented and short
 
+COLOR ALTERNATION for headings/subheadings:
+- For "heading" and "subheading" slots ONLY, use the pipe character | to mark where the text color should alternate between the default color and the brand accent color (gold).
+- Pattern: normal text | accent text | normal text | accent text ...
+- The first segment is always the default color, the second is accent (gold), and so on alternating.
+- Example: "Discover | San Diego's Finest | Custom Jewelry" → "Discover" (default) + "San Diego's Finest" (gold) + "Custom Jewelry" (default)
+- Example: "Your | Dream Ring | Awaits" → "Your" (default) + "Dream Ring" (gold) + "Awaits" (default)
+- Use 2-4 segments total (1-2 pipes). Place the most important or keyword-rich phrase in the accent (gold) position.
+- Do NOT use pipes in description, cta_text, or any non-heading slots.
+- The | characters do NOT count toward the max_length character limit.
+
 Blocks to generate:
 {blocks_json_schema}
 

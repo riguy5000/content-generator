@@ -21,6 +21,42 @@ class ValidationService {
 	}
 
 	/**
+	 * Get the display length of a slot value, excluding pipe delimiters used for color alternation.
+	 */
+	private static function displayLength( string $value ): int {
+		$clean = str_replace( '|', '', $value );
+		$clean = preg_replace( '/\s{2,}/', ' ', trim( $clean ) );
+		return mb_strlen( $clean );
+	}
+
+	/**
+	 * Truncate a pipe-delimited value to max display length, preserving pipe structure.
+	 */
+	private static function truncateWithPipes( string $value, int $max_length ): string {
+		$parts      = explode( '|', $value );
+		$result     = [];
+		$total_len  = 0;
+
+		foreach ( $parts as $i => $part ) {
+			$trimmed = trim( $part );
+			$part_len = mb_strlen( $trimmed );
+
+			if ( $total_len + $part_len > $max_length ) {
+				$remaining = $max_length - $total_len;
+				if ( $remaining > 0 ) {
+					$result[] = mb_substr( $trimmed, 0, $remaining );
+				}
+				break;
+			}
+
+			$result[]   = $trimmed;
+			$total_len += $part_len;
+		}
+
+		return implode( ' | ', $result );
+	}
+
+	/**
 	 * Validate all page content against block rules.
 	 *
 	 * @param array       $slot_content { block_id => { slot_name => value } }
@@ -77,8 +113,9 @@ class ValidationService {
 			$max_length = $slot_def['max_length'] ?? 0;
 			$validation = $slot_def['validation'] ?? [];
 
-			// Max length check.
-			if ( $max_length > 0 && mb_strlen( $value ) > $max_length ) {
+			// Max length check (pipes excluded from count).
+			$display_len = self::displayLength( $value );
+			if ( $max_length > 0 && $display_len > $max_length ) {
 				$action   = $slot_def['over_limit_action'] ?? 'truncate';
 				// 'truncate' should already be handled by autoFix; 'flag' and 'regenerate' are warnings.
 				$severity = 'warning';
@@ -88,19 +125,19 @@ class ValidationService {
 					$slot_name,
 					$severity,
 					'max_length',
-					"Slot \"{$slot_name}\" exceeds max length of {$max_length} (" . mb_strlen( $value ) . " chars). Action: {$action}."
+					"Slot \"{$slot_name}\" exceeds max length of {$max_length} ({$display_len} chars). Action: {$action}."
 				);
 			}
 
-			// Min length check.
+			// Min length check (pipes excluded from count).
 			$min_length = $validation['min_length'] ?? 0;
-			if ( $min_length > 0 && mb_strlen( $value ) < $min_length ) {
+			if ( $min_length > 0 && $display_len < $min_length ) {
 				$issues[] = new ValidationIssue(
 					$block_id,
 					$slot_name,
 					'warning',
 					'min_length',
-					"Slot \"{$slot_name}\" is shorter than min length of {$min_length} (" . mb_strlen( $value ) . " chars)."
+					"Slot \"{$slot_name}\" is shorter than min length of {$min_length} ({$display_len} chars)."
 				);
 			}
 
@@ -156,9 +193,10 @@ class ValidationService {
 				$max_length = $slot_def['max_length'] ?? 0;
 				$action     = $slot_def['over_limit_action'] ?? 'truncate';
 
-				if ( $max_length > 0 && mb_strlen( $value ) > $max_length ) {
+				if ( $max_length > 0 && self::displayLength( $value ) > $max_length ) {
 					if ( $action === 'truncate' ) {
-						$value = mb_substr( $value, 0, $max_length );
+						// Truncate the display text while preserving pipe delimiters.
+						$value = self::truncateWithPipes( $value, $max_length );
 					} elseif ( $action === 'flag' ) {
 						$remaining_issues[] = new ValidationIssue(
 							$block_id,

@@ -225,7 +225,9 @@ class SlotContentGenerator {
 						$action = $slot_def['over_limit_action'] ?? 'truncate';
 
 						// Only truncate here if action is 'truncate'; other actions are handled by ValidationService.
-						if ( $action === 'truncate' && mb_strlen( $value ) > $max ) {
+					// Exclude pipe delimiters from length calculation (used for color alternation).
+						$display_len = mb_strlen( preg_replace( '/\s{2,}/', ' ', trim( str_replace( '|', '', $value ) ) ) );
+						if ( $action === 'truncate' && $display_len > $max ) {
 							$value = mb_substr( $value, 0, $max );
 						}
 						$validated[ $block_id ][ $slot_name ] = $value;
