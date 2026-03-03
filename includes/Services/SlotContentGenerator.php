@@ -201,7 +201,7 @@ class SlotContentGenerator {
 			$result  = $this->openai->generateContent( $user_prompt, [
 				'system_message' => $system_prompt,
 				'temperature'    => 0.7,
-				'max_tokens'     => 2000,
+				'max_tokens'     => 4000,
 			] );
 			$content = $result->getContent();
 			$parsed  = $this->parseJson( $content );
