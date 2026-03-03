@@ -152,6 +152,20 @@ $preview_url  = get_option( 'seo_nextjs_preview_url', 'http://contentgeneratorwp
 					<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
 					<span class="device-label"><?php esc_html_e( 'Desktop', 'seo-generator' ); ?></span>
 				</button>
+				<button type="button" class="device-toggle-btn" data-device="custom" role="tab" aria-selected="false" title="<?php esc_attr_e( 'Custom', 'seo-generator' ); ?>">
+					<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 7L16 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M12.5 8.5L14.5 6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+					<span class="device-label"><?php esc_html_e( 'Custom', 'seo-generator' ); ?></span>
+				</button>
+			</div>
+
+			<div class="tb-custom-resolution" id="tb-custom-resolution" style="display:none;">
+				<label><?php esc_html_e( 'W', 'seo-generator' ); ?></label>
+				<input type="number" id="tb-custom-width" value="1024" min="320" max="2560">
+				<span>px</span>
+				<label><?php esc_html_e( 'H', 'seo-generator' ); ?></label>
+				<input type="number" id="tb-custom-height" value="768" min="320" max="2560">
+				<span>px</span>
+				<button type="button" class="seo-btn-secondary seo-btn-sm" id="tb-custom-apply"><?php esc_html_e( 'Apply', 'seo-generator' ); ?></button>
 			</div>
 
 			<div id="tb-preview-container" class="preview-device-wrapper" data-device="tablet">

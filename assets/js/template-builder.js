@@ -489,6 +489,11 @@
 	}
 
 	// Device toggle.
+	var customResPanel = document.getElementById( 'tb-custom-resolution' );
+	var customWidthInput = document.getElementById( 'tb-custom-width' );
+	var customHeightInput = document.getElementById( 'tb-custom-height' );
+	var customApplyBtn = document.getElementById( 'tb-custom-apply' );
+
 	app.querySelectorAll( '.tb-device-toggle .device-toggle-btn' ).forEach( function ( btn ) {
 		btn.addEventListener( 'click', function () {
 			app.querySelectorAll( '.tb-device-toggle .device-toggle-btn' ).forEach( function ( b ) {
@@ -503,10 +508,44 @@
 			if ( frame ) frame.className = 'device-frame ' + device + '-frame';
 			previewContainer.dataset.device = device;
 
-			if ( device === 'desktop' ) setTimeout( updateDesktopScale, 50 );
-			else previewContainer.style.minHeight = '';
+			// Show/hide custom resolution panel.
+			if ( customResPanel ) {
+				customResPanel.style.display = device === 'custom' ? '' : 'none';
+			}
+
+			if ( device === 'desktop' ) {
+				setTimeout( updateDesktopScale, 50 );
+			} else if ( device === 'custom' ) {
+				setTimeout( applyCustomResolution, 50 );
+			} else {
+				previewContainer.style.minHeight = '';
+			}
 		} );
 	} );
+
+	function applyCustomResolution() {
+		var w = parseInt( customWidthInput ? customWidthInput.value : 1024, 10 ) || 1024;
+		var h = parseInt( customHeightInput ? customHeightInput.value : 768, 10 ) || 768;
+
+		w = Math.max( 320, Math.min( 2560, w ) );
+		h = Math.max( 320, Math.min( 2560, h ) );
+
+		var screen = previewContainer ? previewContainer.querySelector( '.custom-frame .device-screen' ) : null;
+		if ( ! screen ) return;
+
+		var iframe = previewContainer.querySelector( '.custom-frame #tb-preview-iframe' );
+		var pw = previewContainer.offsetWidth - 40;
+		var scale = Math.min( pw / w, 1 );
+
+		screen.style.width = w + 'px';
+		screen.style.transform = 'scale(' + scale + ')';
+		if ( iframe ) iframe.style.minHeight = h + 'px';
+		previewContainer.style.minHeight = ( h * scale + 40 ) + 'px';
+	}
+
+	if ( customApplyBtn ) {
+		customApplyBtn.addEventListener( 'click', applyCustomResolution );
+	}
 
 	function updateDesktopScale() {
 		var screen = previewContainer ? previewContainer.querySelector( '.desktop-frame .device-screen' ) : null;
@@ -519,6 +558,7 @@
 
 	window.addEventListener( 'resize', function () {
 		if ( previewContainer && previewContainer.dataset.device === 'desktop' ) updateDesktopScale();
+		if ( previewContainer && previewContainer.dataset.device === 'custom' ) applyCustomResolution();
 	} );
 
 	// ─── Template Management ─────────────────────────────────────

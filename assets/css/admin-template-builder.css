@@ -615,6 +615,58 @@ body.folded #template-builder-app.wrap {
 	min-height: 900px;
 }
 
+/* ─── Custom Device Resolution ─────────────────────────────── */
+
+.tb-custom-resolution {
+	display: none;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 16px 0;
+}
+
+.tb-custom-resolution[style*="display"] {
+	/* When shown via JS removing display:none */
+}
+
+.tb-device-toggle .device-toggle-btn[data-device="custom"].active ~ #tb-custom-resolution,
+.tb-custom-resolution:not([style*="none"]) {
+	display: inline-flex;
+}
+
+.tb-custom-resolution input[type="number"] {
+	width: 80px;
+	padding: 4px 8px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 13px;
+}
+
+.tb-custom-resolution input[type="number"]:focus {
+	border-color: #CA9652;
+	outline: none;
+	box-shadow: 0 0 0 1px #CA9652;
+}
+
+.tb-custom-resolution label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.tb-custom-resolution span {
+	font-size: 12px;
+	color: #50575e;
+}
+
+#tb-preview-container .custom-frame {
+	max-width: 100% !important;
+	width: 100% !important;
+}
+
+#tb-preview-container .custom-frame .device-screen {
+	transform-origin: top left;
+}
+
 /* ─── Responsive ───────────────────────────────────────────── */
 
 @media (max-width: 1400px) {
