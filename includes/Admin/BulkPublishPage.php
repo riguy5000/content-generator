@@ -233,10 +233,14 @@ class BulkPublishPage {
 		$settings_service = new SettingsService();
 		$openai_service   = new OpenAIService( $settings_service );
 		$page_generator   = new NextJSPageGenerator();
-		$slot_generator   = new SlotContentGenerator( $openai_service, $page_generator );
+		$rule_repo        = new \SEOGenerator\Repositories\BlockRuleProfileRepository();
+		$override_repo    = new \SEOGenerator\Repositories\TemplateBlockOverrideRepository();
+		$rule_service     = new \SEOGenerator\Services\BlockRuleService( $rule_repo, $override_repo, $page_generator );
+		$slot_generator   = new SlotContentGenerator( $openai_service, $page_generator, $rule_service );
 		$template_repo    = new \SEOGenerator\Repositories\TemplateRepository();
 		$template_service = new \SEOGenerator\Services\TemplateService( $template_repo );
-		$bulk_service     = new BulkPublishService( $slot_generator, $page_generator, $template_service );
+		$validation_service = new \SEOGenerator\Services\ValidationService( $rule_service );
+		$bulk_service     = new BulkPublishService( $slot_generator, $page_generator, $template_service, $validation_service );
 
 		$results   = [];
 		$succeeded = 0;
@@ -295,10 +299,14 @@ class BulkPublishPage {
 		$settings_service = new SettingsService();
 		$openai_service   = new OpenAIService( $settings_service );
 		$page_generator   = new NextJSPageGenerator();
-		$slot_generator   = new SlotContentGenerator( $openai_service, $page_generator );
+		$rule_repo        = new \SEOGenerator\Repositories\BlockRuleProfileRepository();
+		$override_repo    = new \SEOGenerator\Repositories\TemplateBlockOverrideRepository();
+		$rule_service     = new \SEOGenerator\Services\BlockRuleService( $rule_repo, $override_repo, $page_generator );
+		$slot_generator   = new SlotContentGenerator( $openai_service, $page_generator, $rule_service );
 		$template_repo    = new \SEOGenerator\Repositories\TemplateRepository();
 		$template_service = new \SEOGenerator\Services\TemplateService( $template_repo );
-		$bulk_service     = new BulkPublishService( $slot_generator, $page_generator, $template_service );
+		$validation_service = new \SEOGenerator\Services\ValidationService( $rule_service );
+		$bulk_service     = new BulkPublishService( $slot_generator, $page_generator, $template_service, $validation_service );
 
 		$result = $bulk_service->queueBatch( $rows, $global_context );
 
