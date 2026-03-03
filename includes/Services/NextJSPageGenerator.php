@@ -704,7 +704,14 @@ class NextJSPageGenerator {
 			mkdir( $registry_dir, 0755, true );
 		}
 		$registry_path = $registry_dir . '/block-registry.tsx';
-		if ( false === file_put_contents( $registry_path, $this->generateBlockRegistry() ) ) {
+		// Include DB templates so custom template wrappers + metadata are in the registry.
+		$template_repo    = new \SEOGenerator\Repositories\TemplateRepository();
+		$template_service = new \SEOGenerator\Services\TemplateService( $template_repo );
+		$db_templates     = $template_service->getAll();
+		$registry_content = ! empty( $db_templates )
+			? $this->generateBlockRegistryWithTemplates( $db_templates )
+			: $this->generateBlockRegistry();
+		if ( false === file_put_contents( $registry_path, $registry_content ) ) {
 			$errors[] = "Failed to write {$registry_path}";
 		}
 
