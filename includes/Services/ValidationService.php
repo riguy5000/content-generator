@@ -58,12 +58,12 @@ class ValidationService {
 		foreach ( $schema as $slot_name => $slot_def ) {
 			$value = $slot_values[ $slot_name ] ?? '';
 
-			// Required check.
+			// Required check — warn but don't block publishing (component has fallback).
 			if ( ! empty( $slot_def['required'] ) && empty( trim( $value ) ) ) {
 				$issues[] = new ValidationIssue(
 					$block_id,
 					$slot_name,
-					'error',
+					'warning',
 					'required',
 					"Slot \"{$slot_name}\" is required but empty."
 				);
