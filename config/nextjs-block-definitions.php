@@ -422,6 +422,11 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about what makes this jeweler unique' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Text about differentiators: craftsmanship, service, expertise' ],
 					],
+					'image_slots' => [
+						'main_image'    => [ 'label' => 'Main image',    'desktop' => [ 872, 580 ], 'mobile' => [ 375, 250 ] ],
+						'circular_text' => [ 'label' => 'Circular text', 'desktop' => [ 200, 200 ], 'mobile' => [ 150, 150 ] ],
+						'small_image'   => [ 'label' => 'Small image',   'desktop' => [ 174, 104 ], 'mobile' => [ 140, 84 ] ],
+					],
 				],
 				'crafts_manship' => [
 					'label'       => __( 'Craftsmanship', 'seo-generator' ),
