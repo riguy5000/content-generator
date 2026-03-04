@@ -488,67 +488,23 @@
 		} );
 	}
 
-	// Device toggle.
-	var customResPanel = document.getElementById( 'tb-custom-resolution' );
+	// Resolution tabs.
 	var customWidthInput = document.getElementById( 'tb-custom-width' );
 	var customHeightInput = document.getElementById( 'tb-custom-height' );
 	var customApplyBtn = document.getElementById( 'tb-custom-apply' );
+	var resTabs = document.getElementById( 'tb-resolution-tabs' );
 
-	app.querySelectorAll( '.tb-device-toggle .device-toggle-btn' ).forEach( function ( btn ) {
-		btn.addEventListener( 'click', function () {
-			app.querySelectorAll( '.tb-device-toggle .device-toggle-btn' ).forEach( function ( b ) {
-				b.classList.remove( 'active' );
-				b.setAttribute( 'aria-selected', 'false' );
-			} );
-			btn.classList.add( 'active' );
-			btn.setAttribute( 'aria-selected', 'true' );
-
-			var device = btn.dataset.device;
-			var frame = previewContainer.querySelector( '.device-frame' );
-			if ( frame ) frame.className = 'device-frame ' + device + '-frame';
-			previewContainer.dataset.device = device;
-
-			// Show/hide custom resolution panel.
-			if ( customResPanel ) {
-				customResPanel.style.display = device === 'custom' ? '' : 'none';
-			}
-
-			// Clear inline styles left by custom/desktop before switching.
-			resetDeviceInlineStyles();
-
-			if ( device === 'desktop' ) {
-				setTimeout( updateDesktopScale, 50 );
-			} else if ( device === 'custom' ) {
-				setTimeout( applyCustomResolution, 50 );
-			} else {
-				previewContainer.style.minHeight = '';
-			}
-		} );
-	} );
-
-	function resetDeviceInlineStyles() {
-		var screen = previewContainer ? previewContainer.querySelector( '.device-screen' ) : null;
-		if ( screen ) {
-			screen.style.width = '';
-			screen.style.transform = '';
-		}
-		if ( previewIframe ) {
-			previewIframe.style.minHeight = '';
-		}
-		previewContainer.style.minHeight = '';
-	}
-
-	function applyCustomResolution() {
+	function applyResolution() {
 		var w = parseInt( customWidthInput ? customWidthInput.value : 1024, 10 ) || 1024;
 		var h = parseInt( customHeightInput ? customHeightInput.value : 768, 10 ) || 768;
 
-		w = Math.max( 320, Math.min( 2560, w ) );
-		h = Math.max( 320, Math.min( 2560, h ) );
+		w = Math.max( 320, Math.min( 3840, w ) );
+		h = Math.max( 320, Math.min( 3840, h ) );
 
-		var screen = previewContainer ? previewContainer.querySelector( '.custom-frame .device-screen' ) : null;
+		var screen = previewContainer ? previewContainer.querySelector( '.device-screen' ) : null;
 		if ( ! screen ) return;
 
-		var iframe = previewContainer.querySelector( '.custom-frame #tb-preview-iframe' );
+		var iframe = previewContainer.querySelector( '#tb-preview-iframe' );
 		var pw = previewContainer.offsetWidth - 40;
 		var scale = Math.min( pw / w, 1 );
 
@@ -558,43 +514,47 @@
 		previewContainer.style.minHeight = ( h * scale + 40 ) + 'px';
 	}
 
-	if ( customApplyBtn ) {
-		customApplyBtn.addEventListener( 'click', applyCustomResolution );
-	}
-
-	// Preset resolution buttons.
-	var presetContainer = document.getElementById( 'tb-preset-resolutions' );
-	if ( presetContainer ) {
-		presetContainer.addEventListener( 'click', function ( e ) {
-			var btn = e.target.closest( '.tb-preset-btn' );
-			if ( ! btn ) return;
-			var w = parseInt( btn.dataset.width, 10 );
+	// Tab click handler.
+	if ( resTabs ) {
+		resTabs.addEventListener( 'click', function ( e ) {
+			var tab = e.target.closest( '.tb-res-tab' );
+			if ( ! tab ) return;
+			var w = parseInt( tab.dataset.width, 10 );
 			if ( ! w ) return;
 
 			// Update active state.
-			presetContainer.querySelectorAll( '.tb-preset-btn' ).forEach( function ( b ) {
+			resTabs.querySelectorAll( '.tb-res-tab' ).forEach( function ( b ) {
 				b.classList.remove( 'active' );
+				b.setAttribute( 'aria-selected', 'false' );
 			} );
-			btn.classList.add( 'active' );
+			tab.classList.add( 'active' );
+			tab.setAttribute( 'aria-selected', 'true' );
 
 			// Set width input and apply.
 			if ( customWidthInput ) customWidthInput.value = w;
-			applyCustomResolution();
+			applyResolution();
 		} );
 	}
 
-	function updateDesktopScale() {
-		var screen = previewContainer ? previewContainer.querySelector( '.desktop-frame .device-screen' ) : null;
-		if ( ! screen ) return;
-		var pw = previewContainer.offsetWidth - 40;
-		var scale = Math.min( pw / 1440, 1 );
-		screen.style.transform = 'scale(' + scale + ')';
-		previewContainer.style.minHeight = ( 900 * scale + 40 ) + 'px';
+	// Custom W/H apply button.
+	if ( customApplyBtn ) {
+		customApplyBtn.addEventListener( 'click', function () {
+			// Deselect active tab since user entered custom value.
+			if ( resTabs ) {
+				resTabs.querySelectorAll( '.tb-res-tab' ).forEach( function ( b ) {
+					b.classList.remove( 'active' );
+					b.setAttribute( 'aria-selected', 'false' );
+				} );
+			}
+			applyResolution();
+		} );
 	}
 
+	// Apply initial resolution on load.
+	setTimeout( applyResolution, 50 );
+
 	window.addEventListener( 'resize', function () {
-		if ( previewContainer && previewContainer.dataset.device === 'desktop' ) updateDesktopScale();
-		if ( previewContainer && previewContainer.dataset.device === 'custom' ) applyCustomResolution();
+		applyResolution();
 	} );
 
 	// ─── Template Management ─────────────────────────────────────

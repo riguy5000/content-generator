@@ -139,48 +139,28 @@ $preview_url  = get_option( 'seo_nextjs_preview_url', 'http://contentgeneratorwp
 				</div>
 			</div>
 
-			<div class="device-toggle-buttons tb-device-toggle" role="tablist" aria-label="<?php esc_attr_e( 'Preview device', 'seo-generator' ); ?>">
-				<button type="button" class="device-toggle-btn" data-device="mobile" role="tab" aria-selected="false" title="<?php esc_attr_e( 'Mobile', 'seo-generator' ); ?>">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="5" y="2" width="10" height="16" rx="1" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="15.5" x2="12" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-					<span class="device-label"><?php esc_html_e( 'Mobile', 'seo-generator' ); ?></span>
-				</button>
-				<button type="button" class="device-toggle-btn active" data-device="tablet" role="tab" aria-selected="true" title="<?php esc_attr_e( 'Tablet', 'seo-generator' ); ?>">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="1" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="15.5" r="0.75" fill="currentColor"/></svg>
-					<span class="device-label"><?php esc_html_e( 'Tablet', 'seo-generator' ); ?></span>
-				</button>
-				<button type="button" class="device-toggle-btn" data-device="desktop" role="tab" aria-selected="false" title="<?php esc_attr_e( 'Desktop', 'seo-generator' ); ?>">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-					<span class="device-label"><?php esc_html_e( 'Desktop', 'seo-generator' ); ?></span>
-				</button>
-				<button type="button" class="device-toggle-btn" data-device="custom" role="tab" aria-selected="false" title="<?php esc_attr_e( 'Custom', 'seo-generator' ); ?>">
-					<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 17H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 14V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 7L16 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M12.5 8.5L14.5 6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-					<span class="device-label"><?php esc_html_e( 'Custom', 'seo-generator' ); ?></span>
-				</button>
+			<div class="tb-resolution-tabs" id="tb-resolution-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Preview resolution', 'seo-generator' ); ?>">
+				<button type="button" class="tb-res-tab" data-width="2250" role="tab" aria-selected="false">2250</button>
+				<button type="button" class="tb-res-tab" data-width="1920" role="tab" aria-selected="false">1920</button>
+				<button type="button" class="tb-res-tab" data-width="1440" role="tab" aria-selected="false">1440</button>
+				<button type="button" class="tb-res-tab active" data-width="1024" role="tab" aria-selected="true">1024</button>
+				<button type="button" class="tb-res-tab" data-width="748" role="tab" aria-selected="false">748</button>
+				<button type="button" class="tb-res-tab" data-width="480" role="tab" aria-selected="false">480</button>
+				<button type="button" class="tb-res-tab" data-width="360" role="tab" aria-selected="false">360</button>
 			</div>
 
-			<div class="tb-custom-resolution" id="tb-custom-resolution" style="display:none;">
-				<div class="tb-preset-resolutions" id="tb-preset-resolutions">
-					<button type="button" class="tb-preset-btn" data-width="2250">2250</button>
-					<button type="button" class="tb-preset-btn" data-width="1920">1920</button>
-					<button type="button" class="tb-preset-btn" data-width="1440">1440</button>
-					<button type="button" class="tb-preset-btn active" data-width="1024">1024</button>
-					<button type="button" class="tb-preset-btn" data-width="748">748</button>
-					<button type="button" class="tb-preset-btn" data-width="480">480</button>
-					<button type="button" class="tb-preset-btn" data-width="360">360</button>
-				</div>
-				<div class="tb-custom-inputs">
-					<label><?php esc_html_e( 'W', 'seo-generator' ); ?></label>
-					<input type="number" id="tb-custom-width" value="1024" min="320" max="2560">
-					<span>px</span>
-					<label><?php esc_html_e( 'H', 'seo-generator' ); ?></label>
-					<input type="number" id="tb-custom-height" value="768" min="320" max="2560">
-					<span>px</span>
-					<button type="button" class="seo-btn-secondary seo-btn-sm" id="tb-custom-apply"><?php esc_html_e( 'Apply', 'seo-generator' ); ?></button>
-				</div>
+			<div class="tb-custom-inputs" id="tb-custom-inputs">
+				<label><?php esc_html_e( 'W', 'seo-generator' ); ?></label>
+				<input type="number" id="tb-custom-width" value="1024" min="320" max="3840">
+				<span>px</span>
+				<label><?php esc_html_e( 'H', 'seo-generator' ); ?></label>
+				<input type="number" id="tb-custom-height" value="768" min="320" max="3840">
+				<span>px</span>
+				<button type="button" class="seo-btn-secondary seo-btn-sm" id="tb-custom-apply"><?php esc_html_e( 'Apply', 'seo-generator' ); ?></button>
 			</div>
 
-			<div id="tb-preview-container" class="preview-device-wrapper" data-device="tablet">
-				<div class="device-frame tablet-frame">
+			<div id="tb-preview-container" class="preview-device-wrapper" data-device="custom">
+				<div class="device-frame custom-frame">
 					<div class="device-screen">
 						<iframe id="tb-preview-iframe" src="about:blank" title="<?php esc_attr_e( 'Template preview', 'seo-generator' ); ?>"></iframe>
 					</div>
