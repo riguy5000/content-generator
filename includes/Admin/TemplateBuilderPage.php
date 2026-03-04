@@ -345,8 +345,23 @@ class TemplateBuilderPage {
 		$valid_ids = array_keys( $this->generator->getAllBlocks() );
 		$order     = array_values( array_intersect( (array) $order, $valid_ids ) );
 
+		// Resolve image overrides from block rules.
+		$image_content = [];
+		$rule_service  = $this->getBlockRuleService();
+		foreach ( $order as $bid ) {
+			$img_specs = $rule_service->getResolvedImageSpecs( $bid, $template_id );
+			foreach ( $img_specs as $key => $spec ) {
+				if ( ! empty( $spec['url'] ) ) {
+					if ( ! isset( $image_content[ $bid ] ) ) {
+						$image_content[ $bid ] = [];
+					}
+					$image_content[ $bid ][ $key ] = $spec['url'];
+				}
+			}
+		}
+
 		// Use template slug as the page_slug for the generator.
-		$result = $this->generator->publish( $template['slug'], $order, $output_slug );
+		$result = $this->generator->publish( $template['slug'], $order, $output_slug, [], null, $image_content );
 
 		if ( $result['success'] ) {
 			// Also save block order to the template.

@@ -11,8 +11,8 @@
  * Each slot has: type, max_length (desktop char limit), mobile_max_length (mobile char limit),
  *                ai_hint (generation instruction), mobile_hidden (optional, true if hidden on mobile)
  *
- * images define the block's image containers for AI awareness and future dynamic image support.
- * Each image entry: label, desktop [w, h], mobile [w, h]
+ * image_slots define the block's image containers with string keys for override support.
+ * Each image slot: label, desktop [w, h], mobile [w, h], url (override, empty default)
  *
  * @package SEOGenerator
  */
@@ -39,13 +39,13 @@ return [
 					'export_name' => 'HeroSlider',
 					'props'       => " page='default'",
 					'content_slots' => [],
-					'images' => [
-						[ 'label' => 'Hero background',  'desktop' => [ 508, 635 ], 'mobile' => [ 400, 500 ] ],
-						[ 'label' => 'Accent image 1',   'desktop' => [ 150, 150 ], 'mobile' => null ],
-						[ 'label' => 'Accent image 2',   'desktop' => [ 116, 116 ], 'mobile' => null ],
-						[ 'label' => 'Accent image 3',   'desktop' => [ 130, 130 ], 'mobile' => null ],
-						[ 'label' => 'Accent image 4',   'desktop' => [ 140, 140 ], 'mobile' => null ],
-						[ 'label' => 'Accent image 5',   'desktop' => [ 120, 120 ], 'mobile' => null ],
+					'image_slots' => [
+						'hero_background' => [ 'label' => 'Hero background',  'desktop' => [ 508, 635 ], 'mobile' => [ 400, 500 ] ],
+						'accent_image_1'  => [ 'label' => 'Accent image 1',   'desktop' => [ 150, 150 ], 'mobile' => null ],
+						'accent_image_2'  => [ 'label' => 'Accent image 2',   'desktop' => [ 116, 116 ], 'mobile' => null ],
+						'accent_image_3'  => [ 'label' => 'Accent image 3',   'desktop' => [ 130, 130 ], 'mobile' => null ],
+						'accent_image_4'  => [ 'label' => 'Accent image 4',   'desktop' => [ 140, 140 ], 'mobile' => null ],
+						'accent_image_5'  => [ 'label' => 'Accent image 5',   'desktop' => [ 120, 120 ], 'mobile' => null ],
 					],
 				],
 				'about_bravo' => [
@@ -59,11 +59,11 @@ return [
 						'description' => [ 'type' => 'textarea', 'max_length' => 330, 'mobile_max_length' => 275, 'ai_hint' => 'Company story paragraph highlighting expertise, family heritage, and trust' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Learn More" or "Our Story"' ],
 					],
-					'images' => [
-						[ 'label' => 'Icon 1', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
-						[ 'label' => 'Icon 2', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
-						[ 'label' => 'Icon 3', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
-						[ 'label' => 'Icon 4', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
+					'image_slots' => [
+						'icon_1' => [ 'label' => 'Icon 1', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
+						'icon_2' => [ 'label' => 'Icon 2', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
+						'icon_3' => [ 'label' => 'Icon 3', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
+						'icon_4' => [ 'label' => 'Icon 4', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
 					],
 				],
 				'featured_services' => [
@@ -76,13 +76,13 @@ return [
 						'heading'     => [ 'type' => 'text', 'max_length' => 55,  'mobile_max_length' => 35, 'ai_hint' => 'Section heading for services offered' ],
 						'subheading'  => [ 'type' => 'text', 'max_length' => 110, 'mobile_hidden' => true,   'ai_hint' => 'Brief subtitle about service quality' ],
 					],
-					'images' => [
-						[ 'label' => 'Service thumbnail 1', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
-						[ 'label' => 'Service thumbnail 2', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
-						[ 'label' => 'Service thumbnail 3', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
-						[ 'label' => 'Service thumbnail 4', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
-						[ 'label' => 'Service thumbnail 5', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
-						[ 'label' => 'Service thumbnail 6', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
+					'image_slots' => [
+						'service_thumbnail_1' => [ 'label' => 'Service thumbnail 1', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
+						'service_thumbnail_2' => [ 'label' => 'Service thumbnail 2', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
+						'service_thumbnail_3' => [ 'label' => 'Service thumbnail 3', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
+						'service_thumbnail_4' => [ 'label' => 'Service thumbnail 4', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
+						'service_thumbnail_5' => [ 'label' => 'Service thumbnail 5', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
+						'service_thumbnail_6' => [ 'label' => 'Service thumbnail 6', 'desktop' => [ 148, 80 ], 'mobile' => [ 84, 48 ] ],
 					],
 				],
 				'shop_categories' => [
@@ -92,12 +92,12 @@ return [
 					'export_name' => 'ShopCategories',
 					'props'       => '',
 					'content_slots' => [],
-					'images' => [
-						[ 'label' => 'Category card 1', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
-						[ 'label' => 'Category card 2', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
-						[ 'label' => 'Category card 3', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
-						[ 'label' => 'Category card 4', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
-						[ 'label' => 'Category card 5', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
+					'image_slots' => [
+						'category_card_1' => [ 'label' => 'Category card 1', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
+						'category_card_2' => [ 'label' => 'Category card 2', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
+						'category_card_3' => [ 'label' => 'Category card 3', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
+						'category_card_4' => [ 'label' => 'Category card 4', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
+						'category_card_5' => [ 'label' => 'Category card 5', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
 					],
 				],
 				'new_collection' => [
@@ -107,8 +107,8 @@ return [
 					'export_name' => 'NewCollection',
 					'props'       => '',
 					'content_slots' => [],
-					'images' => [
-						[ 'label' => 'Product image', 'desktop' => [ 872, 872 ], 'mobile' => [ 375, 375 ] ],
+					'image_slots' => [
+						'product_image' => [ 'label' => 'Product image', 'desktop' => [ 872, 872 ], 'mobile' => [ 375, 375 ] ],
 					],
 				],
 				'diamond_explore' => [
@@ -128,8 +128,8 @@ return [
 					'export_name' => 'TopRated',
 					'props'       => '',
 					'content_slots' => [],
-					'images' => [
-						[ 'label' => 'Review avatar', 'desktop' => [ 66, 96 ], 'mobile' => [ 66, 96 ] ],
+					'image_slots' => [
+						'review_avatar' => [ 'label' => 'Review avatar', 'desktop' => [ 66, 96 ], 'mobile' => [ 66, 96 ] ],
 					],
 				],
 				'own_design' => [
@@ -143,8 +143,8 @@ return [
 						'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief description of the custom design experience' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Start Designing"' ],
 					],
-					'images' => [
-						[ 'label' => 'Illustration', 'desktop' => [ 400, 400 ], 'mobile' => [ 300, 300 ] ],
+					'image_slots' => [
+						'illustration' => [ 'label' => 'Illustration', 'desktop' => [ 400, 400 ], 'mobile' => [ 300, 300 ] ],
 					],
 				],
 				'handcrafted' => [
@@ -156,8 +156,8 @@ return [
 					'content_slots' => [
 						'heading' => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'Heading about handcrafted jewelry and local craftsmanship' ],
 					],
-					'images' => [
-						[ 'label' => 'Carousel slide', 'desktop' => [ 800, 600 ], 'mobile' => [ 375, 280 ] ],
+					'image_slots' => [
+						'carousel_slide' => [ 'label' => 'Carousel slide', 'desktop' => [ 800, 600 ], 'mobile' => [ 375, 280 ] ],
 					],
 				],
 				'intro_gallery' => [
@@ -235,16 +235,16 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Trust/assurance section heading' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Text about quality guarantees, warranties, and customer peace of mind' ],
 					],
-					'images' => [
-						[ 'label' => 'Trust icon 1',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 2',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 3',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 4',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 5',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 6',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 7',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Trust icon 8',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
-						[ 'label' => 'Banner',        'desktop' => [ 520, 0 ], 'mobile' => [ 360, 0 ] ],
+					'image_slots' => [
+						'trust_icon_1' => [ 'label' => 'Trust icon 1',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_2' => [ 'label' => 'Trust icon 2',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_3' => [ 'label' => 'Trust icon 3',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_4' => [ 'label' => 'Trust icon 4',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_5' => [ 'label' => 'Trust icon 5',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_6' => [ 'label' => 'Trust icon 6',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_7' => [ 'label' => 'Trust icon 7',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'trust_icon_8' => [ 'label' => 'Trust icon 8',  'desktop' => [ 34, 85 ], 'mobile' => [ 34, 85 ] ],
+						'banner'       => [ 'label' => 'Banner',        'desktop' => [ 520, 0 ], 'mobile' => [ 360, 0 ] ],
 					],
 				],
 				'beyond_adornment' => [
@@ -257,11 +257,11 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about jewelry being more than decoration' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Philosophical text about jewelry craftsmanship and meaning' ],
 					],
-					'images' => [
-						[ 'label' => 'Corner image top-left',     'desktop' => [ 460, 460 ], 'mobile' => [ 230, 230 ] ],
-						[ 'label' => 'Corner image top-right',    'desktop' => [ 200, 300 ], 'mobile' => [ 120, 180 ] ],
-						[ 'label' => 'Corner image bottom-left',  'desktop' => [ 300, 200 ], 'mobile' => [ 180, 120 ] ],
-						[ 'label' => 'Corner image bottom-right', 'desktop' => [ 400, 400 ], 'mobile' => [ 200, 200 ] ],
+					'image_slots' => [
+						'corner_image_top_left'     => [ 'label' => 'Corner image top-left',     'desktop' => [ 460, 460 ], 'mobile' => [ 230, 230 ] ],
+						'corner_image_top_right'    => [ 'label' => 'Corner image top-right',    'desktop' => [ 200, 300 ], 'mobile' => [ 120, 180 ] ],
+						'corner_image_bottom_left'  => [ 'label' => 'Corner image bottom-left',  'desktop' => [ 300, 200 ], 'mobile' => [ 180, 120 ] ],
+						'corner_image_bottom_right' => [ 'label' => 'Corner image bottom-right', 'desktop' => [ 400, 400 ], 'mobile' => [ 200, 200 ] ],
 					],
 				],
 				'beyond_adornment_gem' => [
@@ -596,12 +596,12 @@ return [
 					'export_name' => 'CustomDesign',
 					'props'       => '',
 					'content_slots' => [],
-					'images' => [
-						[ 'label' => 'Banner image', 'desktop' => [ 710, 500 ], 'mobile' => [ 375, 264 ] ],
-						[ 'label' => 'Step icon 1',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 2',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 3',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 4',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+					'image_slots' => [
+						'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 710, 500 ], 'mobile' => [ 375, 264 ] ],
+						'step_icon_1'  => [ 'label' => 'Step icon 1',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_2'  => [ 'label' => 'Step icon 2',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_3'  => [ 'label' => 'Step icon 3',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_4'  => [ 'label' => 'Step icon 4',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
 					],
 				],
 				'financing_available' => [
@@ -614,9 +614,9 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about financing options' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Text about flexible payment plans and financing' ],
 					],
-					'images' => [
-						[ 'label' => 'Financing logo 1', 'desktop' => [ 120, 32 ], 'mobile' => [ 120, 32 ] ],
-						[ 'label' => 'Financing logo 2', 'desktop' => [ 140, 32 ], 'mobile' => [ 140, 32 ] ],
+					'image_slots' => [
+						'financing_logo_1' => [ 'label' => 'Financing logo 1', 'desktop' => [ 120, 32 ], 'mobile' => [ 120, 32 ] ],
+						'financing_logo_2' => [ 'label' => 'Financing logo 2', 'desktop' => [ 140, 32 ], 'mobile' => [ 140, 32 ] ],
 					],
 				],
 				'lifestyle' => [
@@ -647,14 +647,14 @@ return [
 						'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Text about the in-store consultation experience' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'Button text like "Book Now" or "Schedule Visit"' ],
 					],
-					'images' => [
-						[ 'label' => 'Banner image',  'desktop' => [ 720, 636 ], 'mobile' => [ 375, 331 ] ],
-						[ 'label' => 'Step icon 1',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 2',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 3',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 4',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 5',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
-						[ 'label' => 'Step icon 6',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+					'image_slots' => [
+						'banner_image' => [ 'label' => 'Banner image',  'desktop' => [ 720, 636 ], 'mobile' => [ 375, 331 ] ],
+						'step_icon_1'  => [ 'label' => 'Step icon 1',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_2'  => [ 'label' => 'Step icon 2',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_3'  => [ 'label' => 'Step icon 3',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_4'  => [ 'label' => 'Step icon 4',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_5'  => [ 'label' => 'Step icon 5',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
+						'step_icon_6'  => [ 'label' => 'Step icon 6',   'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
 					],
 				],
 				'bravo_faq' => [

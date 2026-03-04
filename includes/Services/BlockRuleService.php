@@ -80,7 +80,7 @@ class BlockRuleService {
 	 */
 	public function getResolvedImageSpecs( string $block_id, ?int $template_id = null ): array {
 		$rules = $this->getResolvedRules( $block_id, $template_id );
-		return $rules['images'] ?? [];
+		return $rules['image_slots'] ?? [];
 	}
 
 	/**
@@ -124,7 +124,7 @@ class BlockRuleService {
 	 */
 	public function resetToFactory( string $block_id ): bool {
 		$config_schema = $this->getConfigSchema( $block_id );
-		if ( empty( $config_schema['content_slots'] ) && empty( $config_schema['images'] ) ) {
+		if ( empty( $config_schema['content_slots'] ) && empty( $config_schema['image_slots'] ) ) {
 			return false;
 		}
 
@@ -160,7 +160,7 @@ class BlockRuleService {
 		if ( ! isset( $all_blocks[ $block_id ] ) ) {
 			return [
 				'content_slots' => [],
-				'images'        => [],
+				'image_slots'   => [],
 				'breadcrumb'    => [ 'enabled' => false, 'pattern' => 'Home / {page_title}' ],
 			];
 		}

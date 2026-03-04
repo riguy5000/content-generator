@@ -222,7 +222,7 @@ class BlockRuleProfileRepository {
 			}
 
 			$schema = BlockRuleProfileRepository::configToSchemaArray( $block_def );
-			if ( empty( $schema['content_slots'] ) && empty( $schema['images'] ) ) {
+			if ( empty( $schema['content_slots'] ) && empty( $schema['image_slots'] ) ) {
 				continue;
 			}
 
@@ -241,7 +241,7 @@ class BlockRuleProfileRepository {
 	public static function configToSchemaArray( array $block_def ): array {
 		$schema = [
 			'content_slots' => [],
-			'images'        => [],
+			'image_slots'   => [],
 			'breadcrumb'    => [ 'enabled' => false, 'pattern' => 'Home / {page_title}' ],
 		];
 
@@ -264,17 +264,23 @@ class BlockRuleProfileRepository {
 			}
 		}
 
-		if ( ! empty( $block_def['images'] ) ) {
-			foreach ( $block_def['images'] as $img ) {
-				$schema['images'][] = [
-					'label'             => $img['label'] ?? 'Image',
-					'desktop'           => $img['desktop'] ?? [ 800, 600 ],
-					'mobile'            => $img['mobile'] ?? null,
-					'required'          => true,
-					'alt_text_required' => true,
-					'source_rule'       => 'library',
-				];
+		// Keyed image_slots (new format) with backward compat for old positional images.
+		$raw_images = $block_def['image_slots'] ?? $block_def['images'] ?? [];
+		foreach ( $raw_images as $key => $img ) {
+			// Derive a string key if the array is positional (numeric keys).
+			if ( is_int( $key ) ) {
+				$key = sanitize_title( $img['label'] ?? 'image_' . $key );
+				$key = str_replace( '-', '_', $key );
 			}
+			$schema['image_slots'][ $key ] = [
+				'label'             => $img['label'] ?? 'Image',
+				'desktop'           => $img['desktop'] ?? [ 800, 600 ],
+				'mobile'            => $img['mobile'] ?? null,
+				'url'               => $img['url'] ?? '',
+				'required'          => true,
+				'alt_text_required' => true,
+				'source_rule'       => 'library',
+			];
 		}
 
 		return $schema;

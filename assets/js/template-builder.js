@@ -779,6 +779,8 @@
 				var hasOverride = resp.data.has_override || false;
 				var slots = rules.content_slots || {};
 				var defaultSlots = defaults.content_slots || {};
+				var imageSlots = rules.image_slots || {};
+				var defaultImageSlots = defaults.image_slots || {};
 
 				var html = '<div class="tb-override-header">' +
 					( hasOverride
@@ -787,36 +789,69 @@
 					) +
 				'</div>';
 
-				html += '<div class="tb-override-slots">';
-				for ( var slotName in slots ) {
-					var slot = slots[ slotName ];
-					var defSlot = defaultSlots[ slotName ] || {};
+				// ── Content Slots ──
+				var hasContentSlots = Object.keys( slots ).length > 0;
+				if ( hasContentSlots ) {
+					html += '<div class="tb-override-section-label">Text Content Slots</div>';
+					html += '<div class="tb-override-slots">';
+					for ( var slotName in slots ) {
+						var slot = slots[ slotName ];
+						var defSlot = defaultSlots[ slotName ] || {};
 
-					function fieldClass( key ) {
-						var cur = String( slot[ key ] || '' );
-						var def = String( defSlot[ key ] || '' );
-						return cur !== def ? ' tb-override-changed' : '';
+						function fieldClass( key ) {
+							var cur = String( slot[ key ] || '' );
+							var def = String( defSlot[ key ] || '' );
+							return cur !== def ? ' tb-override-changed' : '';
+						}
+
+						html += '<div class="tb-override-slot">' +
+							'<label class="tb-override-slot-label">' + esc( slotName ) + '</label>' +
+							'<div class="tb-override-fields">' +
+								'<label><small>Max Length</small>' +
+									'<input type="number" class="tb-override-input' + fieldClass( 'max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="max_length" data-default="' + ( defSlot.max_length || '' ) + '" value="' + ( slot.max_length || '' ) + '">' +
+								'</label>' +
+								'<label><small>Mobile Max</small>' +
+									'<input type="number" class="tb-override-input' + fieldClass( 'mobile_max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="mobile_max_length" data-default="' + ( defSlot.mobile_max_length || '' ) + '" value="' + ( slot.mobile_max_length || '' ) + '">' +
+								'</label>' +
+								'<label><small>Over Limit</small>' +
+									'<select class="tb-override-input' + fieldClass( 'over_limit_action' ) + '" data-slot="' + esc( slotName ) + '" data-key="over_limit_action" data-default="' + ( defSlot.over_limit_action || 'truncate' ) + '">' +
+										'<option value="truncate"' + ( slot.over_limit_action === 'truncate' ? ' selected' : '' ) + '>Truncate</option>' +
+										'<option value="flag"' + ( slot.over_limit_action === 'flag' ? ' selected' : '' ) + '>Flag</option>' +
+									'</select>' +
+								'</label>' +
+							'</div>' +
+						'</div>';
 					}
-
-					html += '<div class="tb-override-slot">' +
-						'<label class="tb-override-slot-label">' + esc( slotName ) + '</label>' +
-						'<div class="tb-override-fields">' +
-							'<label><small>Max Length</small>' +
-								'<input type="number" class="tb-override-input' + fieldClass( 'max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="max_length" data-default="' + ( defSlot.max_length || '' ) + '" value="' + ( slot.max_length || '' ) + '">' +
-							'</label>' +
-							'<label><small>Mobile Max</small>' +
-								'<input type="number" class="tb-override-input' + fieldClass( 'mobile_max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="mobile_max_length" data-default="' + ( defSlot.mobile_max_length || '' ) + '" value="' + ( slot.mobile_max_length || '' ) + '">' +
-							'</label>' +
-							'<label><small>Over Limit</small>' +
-								'<select class="tb-override-input' + fieldClass( 'over_limit_action' ) + '" data-slot="' + esc( slotName ) + '" data-key="over_limit_action" data-default="' + ( defSlot.over_limit_action || 'truncate' ) + '">' +
-									'<option value="truncate"' + ( slot.over_limit_action === 'truncate' ? ' selected' : '' ) + '>Truncate</option>' +
-									'<option value="flag"' + ( slot.over_limit_action === 'flag' ? ' selected' : '' ) + '>Flag</option>' +
-								'</select>' +
-							'</label>' +
-						'</div>' +
-					'</div>';
+					html += '</div>';
 				}
-				html += '</div>';
+
+				// ── Image Slots ──
+				var hasImageSlots = Object.keys( imageSlots ).length > 0;
+				if ( hasImageSlots ) {
+					html += '<div class="tb-override-section-label">Image Overrides</div>';
+					html += '<div class="tb-override-image-slots">';
+					for ( var imgKey in imageSlots ) {
+						var imgSlot = imageSlots[ imgKey ];
+						var defImg  = defaultImageSlots[ imgKey ] || {};
+						var curUrl  = imgSlot.url || '';
+						var defUrl  = defImg.url || '';
+						var urlChanged = curUrl !== defUrl ? ' tb-override-changed' : '';
+						var dims = '';
+						if ( imgSlot.desktop ) dims = imgSlot.desktop[0] + 'x' + imgSlot.desktop[1];
+
+						html += '<div class="tb-override-image-slot">' +
+							'<label class="tb-override-slot-label">' + esc( imgSlot.label || imgKey ) +
+								( dims ? ' <span class="tb-override-dims">' + dims + '</span>' : '' ) +
+							'</label>' +
+							'<input type="url" class="tb-override-input tb-override-image-url' + urlChanged + '" ' +
+								'data-image-slot="' + esc( imgKey ) + '" ' +
+								'data-default="' + esc( defUrl ) + '" ' +
+								'value="' + esc( curUrl ) + '" ' +
+								'placeholder="Enter image URL...">' +
+						'</div>';
+					}
+					html += '</div>';
+				}
 
 				html += '<div class="tb-override-actions">' +
 					'<button type="button" class="seo-btn-primary tb-save-override-btn" data-block="' + esc( blockId ) + '">Save Override</button>' +
@@ -844,15 +879,28 @@
 		var panel = sortableList.querySelector( '.tb-override-panel[data-block="' + blockId + '"]' );
 		if ( ! panel ) return;
 
-		// Collect override values from inputs.
+		// Collect override values from content slot inputs.
 		var override = { content_slots: {} };
-		var inputs = panel.querySelectorAll( '.tb-override-input' );
+		var inputs = panel.querySelectorAll( '.tb-override-input[data-slot]' );
 		inputs.forEach( function ( input ) {
 			var slot = input.dataset.slot;
 			var key  = input.dataset.key;
 			if ( ! override.content_slots[ slot ] ) override.content_slots[ slot ] = {};
 			var val = input.type === 'number' ? parseInt( input.value, 10 ) || 0 : input.value;
 			override.content_slots[ slot ][ key ] = val;
+		} );
+
+		// Collect image slot URL overrides.
+		var imageInputs = panel.querySelectorAll( '.tb-override-input[data-image-slot]' );
+		var hasImageOverrides = false;
+		imageInputs.forEach( function ( input ) {
+			var imgKey = input.dataset.imageSlot;
+			var url    = ( input.value || '' ).trim();
+			if ( url ) {
+				if ( ! override.image_slots ) override.image_slots = {};
+				override.image_slots[ imgKey ] = { url: url };
+				hasImageOverrides = true;
+			}
 		} );
 
 		var fd = new FormData();

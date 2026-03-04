@@ -155,13 +155,34 @@ class BulkPublishService {
 			$metadata = null;
 		}
 
+		// Resolve image overrides from block rules.
+		$image_content = [];
+		if ( $template_id ) {
+			$rule_service = new BlockRuleService(
+				new \SEOGenerator\Repositories\BlockRuleProfileRepository(),
+				new \SEOGenerator\Repositories\TemplateBlockOverrideRepository()
+			);
+			foreach ( $block_order as $bid ) {
+				$img_specs = $rule_service->getResolvedImageSpecs( $bid, $template_id );
+				foreach ( $img_specs as $key => $spec ) {
+					if ( ! empty( $spec['url'] ) ) {
+						if ( ! isset( $image_content[ $bid ] ) ) {
+							$image_content[ $bid ] = [];
+						}
+						$image_content[ $bid ][ $key ] = $spec['url'];
+					}
+				}
+			}
+		}
+
 		// Publish the dynamic page.
 		$result = $this->page_generator->publish(
 			$page_template,
 			$block_order,
 			$slug,
 			$slot_content,
-			$metadata
+			$metadata,
+			$image_content
 		);
 
 		if ( $result['success'] ) {

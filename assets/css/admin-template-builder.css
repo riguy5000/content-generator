@@ -783,6 +783,55 @@ body.folded #template-builder-app.wrap {
 	box-shadow: 0 0 0 1px rgba(202, 150, 82, 0.3);
 }
 
+/* ─── Override Section Labels ──────────────────────────────── */
+
+.tb-override-section-label {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #888;
+	margin: 10px 0 6px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.tb-override-section-label:first-child {
+	margin-top: 0;
+}
+
+/* ─── Image Slot Overrides ────────────────────────────────── */
+
+.tb-override-image-slots {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.tb-override-image-slot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.tb-override-image-slot .tb-override-slot-label {
+	min-width: 140px;
+}
+
+.tb-override-dims {
+	font-size: 10px;
+	color: #999;
+	font-weight: 400;
+	font-family: monospace;
+}
+
+.tb-override-image-url {
+	flex: 1;
+	min-width: 200px;
+	width: auto !important;
+}
+
 .tb-override-actions {
 	margin-top: 10px;
 	display: flex;

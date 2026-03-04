@@ -75,14 +75,14 @@ class NextJSPageGenerator {
 	}
 
 	/**
-	 * Get the images definition for a single block.
+	 * Get the image_slots definition for a single block.
 	 *
 	 * @param string $block_id Block identifier.
-	 * @return array Image specs (empty array if none defined).
+	 * @return array Image slot specs (empty array if none defined).
 	 */
 	public function getBlockImages( string $block_id ): array {
 		$all = $this->getAllBlocks();
-		return $all[ $block_id ]['images'] ?? [];
+		return $all[ $block_id ]['image_slots'] ?? [];
 	}
 
 	/**
@@ -246,7 +246,7 @@ class NextJSPageGenerator {
 
 	// ─── Publish ──────────────────────────────────────────────────
 
-	public function publish( string $page_slug, array $block_order, string $output_slug, array $slot_content = [], ?array $metadata = null ): array {
+	public function publish( string $page_slug, array $block_order, string $output_slug, array $slot_content = [], ?array $metadata = null, array $image_content = [] ): array {
 		$project_path = $this->getProjectPath();
 
 		if ( empty( $project_path ) ) {
@@ -279,7 +279,7 @@ class NextJSPageGenerator {
 
 		// If dynamic routing is set up, just write JSON — no build needed.
 		if ( get_option( 'seo_nextjs_dynamic_setup_done', false ) ) {
-			return $this->publishDynamic( $page_slug, $block_order, $output_slug, $slot_content, $metadata );
+			return $this->publishDynamic( $page_slug, $block_order, $output_slug, $slot_content, $metadata, $image_content );
 		}
 
 		$file_path = $this->getOutputFilePath( $output_slug );
@@ -614,6 +614,7 @@ class NextJSPageGenerator {
 		$out .= "  blocks: string[];\n";
 		$out .= "  metadata: { title: string; description: string } | null;\n";
 		$out .= "  slotContent?: Record<string, Record<string, string>> | null;\n";
+		$out .= "  imageContent?: Record<string, Record<string, string>> | null;\n";
 		$out .= "}\n\n";
 		$out .= "function getPublishedPages(): Record<string, PageConfig> {\n";
 		$out .= "  try {\n";
@@ -650,6 +651,7 @@ class NextJSPageGenerator {
 		$out .= "      blocks={page.blocks}\n";
 		$out .= "      pageTemplate={page.pageTemplate}\n";
 		$out .= "      slotContent={page.slotContent || {}}\n";
+		$out .= "      imageContent={page.imageContent || {}}\n";
 		$out .= "    />\n";
 		$out .= "  );\n";
 		$out .= "}\n";
@@ -692,15 +694,17 @@ class NextJSPageGenerator {
 		$out .= "  blocks: string[];\n";
 		$out .= "  pageTemplate: string;\n";
 		$out .= "  slotContent: Record<string, Record<string, string>>;\n";
+		$out .= "  imageContent: Record<string, Record<string, string>>;\n";
 		$out .= "}\n\n";
-		$out .= "export default function DynamicPage({ blocks, pageTemplate, slotContent }: DynamicPageProps) {\n";
+		$out .= "export default function DynamicPage({ blocks, pageTemplate, slotContent, imageContent }: DynamicPageProps) {\n";
 		$out .= "  const wrapperClass = pageWrappers[pageTemplate];\n\n";
 		$out .= "  const content = blocks.map((blockId, i) => {\n";
 		$out .= "    const entry = blockRegistry[blockId];\n";
 		$out .= "    if (!entry) return null;\n";
 		$out .= "    const { Component, props } = entry;\n";
 		$out .= "    const slots = processSlots(slotContent[blockId] || {});\n";
-		$out .= "    return <Component key={`\${blockId}-\${i}`} {...props} {...slots} />;\n";
+		$out .= "    const imageOverrides = imageContent[blockId] || {};\n";
+		$out .= "    return <Component key={`\${blockId}-\${i}`} {...props} {...slots} imageOverrides={imageOverrides} />;\n";
 		$out .= "  });\n\n";
 		$out .= "  if (wrapperClass) {\n";
 		$out .= "    return <div className={wrapperClass}>{content}</div>;\n";
@@ -822,7 +826,7 @@ class NextJSPageGenerator {
 	 * @param array      $slot_content Per-block content overrides: { block_id: { slot: value } }.
 	 * @param array|null $metadata     SEO metadata: { title, description }.
 	 */
-	private function publishDynamic( string $page_slug, array $block_order, string $output_slug, array $slot_content = [], ?array $metadata = null ): array {
+	private function publishDynamic( string $page_slug, array $block_order, string $output_slug, array $slot_content = [], ?array $metadata = null, array $image_content = [] ): array {
 		$json_path = $this->getPublishedPagesJsonPath();
 
 		// Read existing pages.
@@ -840,6 +844,7 @@ class NextJSPageGenerator {
 			'blocks'       => $block_order,
 			'metadata'     => $metadata,
 			'slotContent'  => ! empty( $slot_content ) ? $slot_content : null,
+			'imageContent' => ! empty( $image_content ) ? $image_content : null,
 		];
 
 		// Atomic write: .tmp → rename.
