@@ -199,6 +199,7 @@ class TemplateBuilderPage {
 		$result = $this->template_service->create( $data );
 
 		if ( $result['success'] ) {
+			$this->generator->refreshBlockRegistry();
 			wp_send_json_success( $result );
 		} else {
 			wp_send_json_error( $result );
@@ -245,6 +246,7 @@ class TemplateBuilderPage {
 		$result = $this->template_service->update( $id, $data );
 
 		if ( $result['success'] ) {
+			$this->generator->refreshBlockRegistry();
 			wp_send_json_success( $result );
 		} else {
 			wp_send_json_error( $result );
@@ -261,6 +263,7 @@ class TemplateBuilderPage {
 		$result = $this->template_service->delete( $id );
 
 		if ( $result['success'] ) {
+			$this->generator->refreshBlockRegistry();
 			wp_send_json_success( $result );
 		} else {
 			wp_send_json_error( $result );
@@ -284,6 +287,7 @@ class TemplateBuilderPage {
 		$result = $this->template_service->cloneTemplate( $id, $new_name );
 
 		if ( $result['success'] ) {
+			$this->generator->refreshBlockRegistry();
 			wp_send_json_success( $result );
 		} else {
 			wp_send_json_error( $result );
@@ -347,6 +351,7 @@ class TemplateBuilderPage {
 		if ( $result['success'] ) {
 			// Also save block order to the template.
 			$this->template_service->update( $template_id, [ 'block_order' => $order ] );
+			$this->generator->refreshBlockRegistry();
 			wp_send_json_success( $result );
 		} else {
 			wp_send_json_error( $result );

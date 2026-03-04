@@ -712,6 +712,35 @@ class NextJSPageGenerator {
 	}
 
 	/**
+	 * Re-write only the block registry file (pageWrappers + metadata).
+	 * Called automatically after template create/update/delete/publish
+	 * so new templates are immediately registered without a manual re-generate.
+	 *
+	 * @return bool True if written successfully (or skipped because dynamic route isn't set up).
+	 */
+	public function refreshBlockRegistry(): bool {
+		if ( ! get_option( 'seo_nextjs_dynamic_setup_done', false ) ) {
+			return true; // Not set up yet, nothing to refresh.
+		}
+
+		$project_path = $this->getProjectPath();
+		if ( empty( $project_path ) ) {
+			return false;
+		}
+
+		$registry_path = rtrim( $project_path, '/\\' ) . '/src/lib/block-registry.tsx';
+
+		$template_repo    = new \SEOGenerator\Repositories\TemplateRepository();
+		$template_service = new \SEOGenerator\Services\TemplateService( $template_repo );
+		$db_templates     = $template_service->getAll();
+		$registry_content = ! empty( $db_templates )
+			? $this->generateBlockRegistryWithTemplates( $db_templates )
+			: $this->generateBlockRegistry();
+
+		return false !== file_put_contents( $registry_path, $registry_content );
+	}
+
+	/**
 	 * Write all dynamic route files and mark setup as done.
 	 */
 	public function setupDynamicRoute(): array {
