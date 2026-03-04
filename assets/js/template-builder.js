@@ -470,6 +470,35 @@
 		}
 	}
 
+	// ─── postMessage to Preview Iframe ───────────────────────────
+
+	function sendOverridesToPreview() {
+		if ( ! previewIframe || ! previewIframe.contentWindow ) return;
+
+		var imageOverrides = {};
+		sortableList.querySelectorAll( '.tb-override-panel' ).forEach( function ( panel ) {
+			var blockId = panel.dataset.block;
+			panel.querySelectorAll( '.tb-override-input[data-image-slot]' ).forEach( function ( input ) {
+				var url = ( input.value || '' ).trim();
+				if ( url ) {
+					if ( ! imageOverrides[ blockId ] ) imageOverrides[ blockId ] = {};
+					imageOverrides[ blockId ][ input.dataset.imageSlot ] = url;
+				}
+			} );
+		} );
+
+		previewIframe.contentWindow.postMessage( {
+			type: 'image-overrides',
+			data: imageOverrides
+		}, '*' );
+	}
+
+	if ( previewIframe ) {
+		previewIframe.addEventListener( 'load', function () {
+			sendOverridesToPreview();
+		} );
+	}
+
 	function updatePreviewModeUI() {
 		if ( ! previewToggle ) return;
 		previewToggle.querySelectorAll( '.tb-mode-btn' ).forEach( function ( btn ) {
@@ -869,6 +898,47 @@
 					}
 					input.addEventListener( 'input', updateHighlight );
 					input.addEventListener( 'change', updateHighlight );
+				} );
+
+				// Image URL inputs: send to preview on change (debounced).
+				panel.querySelectorAll( '.tb-override-input[data-image-slot]' ).forEach( function ( input ) {
+					var debounceTimer;
+					input.addEventListener( 'input', function () {
+						clearTimeout( debounceTimer );
+						debounceTimer = setTimeout( sendOverridesToPreview, 400 );
+					} );
+				} );
+
+				// Text slot focus/blur → highlight in preview.
+				panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
+					input.addEventListener( 'focus', function () {
+						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
+						previewIframe.contentWindow.postMessage( {
+							type: 'highlight-slot',
+							blockId: panel.dataset.block,
+							slot: input.dataset.slot
+						}, '*' );
+					} );
+					input.addEventListener( 'blur', function () {
+						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
+						previewIframe.contentWindow.postMessage( { type: 'unhighlight' }, '*' );
+					} );
+				} );
+
+				// Image slot focus/blur → highlight in preview.
+				panel.querySelectorAll( '.tb-override-input[data-image-slot]' ).forEach( function ( input ) {
+					input.addEventListener( 'focus', function () {
+						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
+						previewIframe.contentWindow.postMessage( {
+							type: 'highlight-slot',
+							blockId: panel.dataset.block,
+							slot: input.dataset.imageSlot
+						}, '*' );
+					} );
+					input.addEventListener( 'blur', function () {
+						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
+						previewIframe.contentWindow.postMessage( { type: 'unhighlight' }, '*' );
+					} );
 				} );
 			} );
 	}
