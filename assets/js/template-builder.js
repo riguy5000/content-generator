@@ -562,6 +562,27 @@
 		customApplyBtn.addEventListener( 'click', applyCustomResolution );
 	}
 
+	// Preset resolution buttons.
+	var presetContainer = document.getElementById( 'tb-preset-resolutions' );
+	if ( presetContainer ) {
+		presetContainer.addEventListener( 'click', function ( e ) {
+			var btn = e.target.closest( '.tb-preset-btn' );
+			if ( ! btn ) return;
+			var w = parseInt( btn.dataset.width, 10 );
+			if ( ! w ) return;
+
+			// Update active state.
+			presetContainer.querySelectorAll( '.tb-preset-btn' ).forEach( function ( b ) {
+				b.classList.remove( 'active' );
+			} );
+			btn.classList.add( 'active' );
+
+			// Set width input and apply.
+			if ( customWidthInput ) customWidthInput.value = w;
+			applyCustomResolution();
+		} );
+	}
+
 	function updateDesktopScale() {
 		var screen = previewContainer ? previewContainer.querySelector( '.desktop-frame .device-screen' ) : null;
 		if ( ! screen ) return;

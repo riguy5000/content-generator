@@ -159,13 +159,24 @@ $preview_url  = get_option( 'seo_nextjs_preview_url', 'http://contentgeneratorwp
 			</div>
 
 			<div class="tb-custom-resolution" id="tb-custom-resolution" style="display:none;">
-				<label><?php esc_html_e( 'W', 'seo-generator' ); ?></label>
-				<input type="number" id="tb-custom-width" value="1024" min="320" max="2560">
-				<span>px</span>
-				<label><?php esc_html_e( 'H', 'seo-generator' ); ?></label>
-				<input type="number" id="tb-custom-height" value="768" min="320" max="2560">
-				<span>px</span>
-				<button type="button" class="seo-btn-secondary seo-btn-sm" id="tb-custom-apply"><?php esc_html_e( 'Apply', 'seo-generator' ); ?></button>
+				<div class="tb-preset-resolutions" id="tb-preset-resolutions">
+					<button type="button" class="tb-preset-btn" data-width="2250">2250</button>
+					<button type="button" class="tb-preset-btn" data-width="1920">1920</button>
+					<button type="button" class="tb-preset-btn" data-width="1440">1440</button>
+					<button type="button" class="tb-preset-btn active" data-width="1024">1024</button>
+					<button type="button" class="tb-preset-btn" data-width="748">748</button>
+					<button type="button" class="tb-preset-btn" data-width="480">480</button>
+					<button type="button" class="tb-preset-btn" data-width="360">360</button>
+				</div>
+				<div class="tb-custom-inputs">
+					<label><?php esc_html_e( 'W', 'seo-generator' ); ?></label>
+					<input type="number" id="tb-custom-width" value="1024" min="320" max="2560">
+					<span>px</span>
+					<label><?php esc_html_e( 'H', 'seo-generator' ); ?></label>
+					<input type="number" id="tb-custom-height" value="768" min="320" max="2560">
+					<span>px</span>
+					<button type="button" class="seo-btn-secondary seo-btn-sm" id="tb-custom-apply"><?php esc_html_e( 'Apply', 'seo-generator' ); ?></button>
+				</div>
 			</div>
 
 			<div id="tb-preview-container" class="preview-device-wrapper" data-device="tablet">
