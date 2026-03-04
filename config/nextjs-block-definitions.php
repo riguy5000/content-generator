@@ -127,7 +127,10 @@ return [
 					'import_path' => '@/widgets/main-page/top-rated-jeweler',
 					'export_name' => 'TopRated',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+						'heading'    => [ 'type' => 'text', 'max_length' => 55,  'mobile_max_length' => 44, 'ai_hint' => 'Section heading about top-rated jeweler status' ],
+						'subheading' => [ 'type' => 'text', 'max_length' => 110, 'mobile_max_length' => 88, 'ai_hint' => 'Subtitle about ratings and customer trust' ],
+					],
 					'image_slots' => [
 						'review_avatar' => [ 'label' => 'Review avatar', 'desktop' => [ 66, 96 ], 'mobile' => [ 66, 96 ] ],
 					],
