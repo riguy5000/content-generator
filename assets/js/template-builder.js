@@ -910,10 +910,8 @@
 				} );
 
 				// Text slot focus/blur → highlight in preview.
-				console.log( '[TB Admin] Attaching focus handlers to', panel.querySelectorAll( '.tb-override-input[data-slot]' ).length, 'text slot inputs for block', panel.dataset.block );
 				panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
 					input.addEventListener( 'focus', function () {
-						console.log( '[TB Admin] Text slot focus:', panel.dataset.block, input.dataset.slot );
 						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
 						previewIframe.contentWindow.postMessage( {
 							type: 'highlight-slot',
