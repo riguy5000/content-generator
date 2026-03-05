@@ -264,9 +264,10 @@ return [
 					'subheading' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief intro about the founders and business' ],
 				],
 				'image_slots' => [
-					'banner_image_a' => [ 'label' => 'Banner — Top left photo',  'desktop' => [ 360, 360 ], 'mobile' => [ 180, 180 ] ],
-					'banner_image_b' => [ 'label' => 'Banner — Bottom left photo', 'desktop' => [ 362, 648 ], 'mobile' => [ 181, 324 ] ],
-					'banner_image_c' => [ 'label' => 'Banner — Right photo',   'desktop' => [ 617, 1052 ], 'mobile' => [ 308, 526 ] ],
+					'banner_image'   => [ 'label' => 'Banner composite',           'desktop' => [ 1042, 1058 ], 'mobile' => [ 521, 529 ] ],
+					'banner_image_a' => [ 'label' => 'Banner — Top left photo',    'desktop' => [ 390, 405 ],  'mobile' => [ 195, 203 ] ],
+					'banner_image_b' => [ 'label' => 'Banner — Bottom left photo', 'desktop' => [ 390, 653 ],  'mobile' => [ 195, 327 ] ],
+					'banner_image_c' => [ 'label' => 'Banner — Right photo',       'desktop' => [ 619, 1058 ], 'mobile' => [ 310, 529 ] ],
 				],
 				],
 				'mission_statement' => [
@@ -860,12 +861,9 @@ return [
 						'body_3'        => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Section 3 body text' ],
 					],
 					'image_slots' => [
-						'banner_1a' => [ 'label' => 'Section 1 — Left photo',  'desktop' => [ 361, 592 ], 'mobile' => [ 182, 295 ] ],
-						'banner_1b' => [ 'label' => 'Section 1 — Right photo', 'desktop' => [ 347, 562 ], 'mobile' => [ 182, 295 ] ],
-						'banner_2a' => [ 'label' => 'Section 2 — Left photo',  'desktop' => [ 353, 574 ], 'mobile' => [ 186, 305 ] ],
-						'banner_2b' => [ 'label' => 'Section 2 — Right photo', 'desktop' => [ 353, 574 ], 'mobile' => [ 180, 289 ] ],
-						'banner_3a' => [ 'label' => 'Section 3 — Left photo',  'desktop' => [ 361, 592 ], 'mobile' => [ 186, 305 ] ],
-						'banner_3b' => [ 'label' => 'Section 3 — Right photo', 'desktop' => [ 347, 562 ], 'mobile' => [ 180, 289 ] ],
+						'banner_1' => [ 'label' => 'Section 1 banner',  'desktop' => [ 720, 714 ], 'mobile' => [ 360, 442 ] ],
+						'banner_2' => [ 'label' => 'Section 2 banner',  'desktop' => [ 720, 714 ], 'mobile' => [ 360, 442 ] ],
+						'banner_3' => [ 'label' => 'Section 3 banner',  'desktop' => [ 720, 714 ], 'mobile' => [ 360, 442 ] ],
 					],
 				],
 				'loves_us' => [
