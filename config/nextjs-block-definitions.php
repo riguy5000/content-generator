@@ -298,8 +298,8 @@ return [
 					'export_name' => 'VideoBlock',
 					'props'       => '',
 					'content_slots' => [
-					'heading' => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'Video section heading' ],
-				],
+						'video_url' => [ 'type' => 'text', 'max_length' => 500, 'mobile_max_length' => 500, 'ai_hint' => 'URL of the video file (mp4) to play' ],
+					],
 				],
 				'piece_mind' => [
 					'label'       => __( 'Piece of Mind', 'seo-generator' ),
