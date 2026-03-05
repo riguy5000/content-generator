@@ -45,11 +45,6 @@ return [
 				],
 					'image_slots' => [
 						'hero_background' => [ 'label' => 'Hero background',  'desktop' => [ 508, 635 ], 'mobile' => [ 400, 500 ] ],
-						'accent_image_1'  => [ 'label' => 'Accent image 1',   'desktop' => [ 150, 150 ], 'mobile' => null ],
-						'accent_image_2'  => [ 'label' => 'Accent image 2',   'desktop' => [ 116, 116 ], 'mobile' => null ],
-						'accent_image_3'  => [ 'label' => 'Accent image 3',   'desktop' => [ 130, 130 ], 'mobile' => null ],
-						'accent_image_4'  => [ 'label' => 'Accent image 4',   'desktop' => [ 140, 140 ], 'mobile' => null ],
-						'accent_image_5'  => [ 'label' => 'Accent image 5',   'desktop' => [ 120, 120 ], 'mobile' => null ],
 					],
 				],
 				'about_bravo' => [
