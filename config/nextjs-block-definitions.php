@@ -752,6 +752,16 @@ return [
 					'export_name' => 'PhotoScroll',
 					'props'       => '',
 					'content_slots' => [],
+					'image_slots' => [
+						'scroll_photo_1' => [ 'label' => 'Photo 1', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_2' => [ 'label' => 'Photo 2', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_3' => [ 'label' => 'Photo 3', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_4' => [ 'label' => 'Photo 4', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_5' => [ 'label' => 'Photo 5', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_6' => [ 'label' => 'Photo 6', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_7' => [ 'label' => 'Photo 7', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+						'scroll_photo_8' => [ 'label' => 'Photo 8', 'desktop' => [ 154, 225 ], 'mobile' => [ 154, 225 ] ],
+					],
 				],
 				'book_appointment' => [
 					'label'       => __( 'Book Appointment', 'seo-generator' ),
