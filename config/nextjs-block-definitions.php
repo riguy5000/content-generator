@@ -264,7 +264,9 @@ return [
 					'subheading' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief intro about the founders and business' ],
 				],
 				'image_slots' => [
-					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 632, 800 ], 'mobile' => [ 375, 475 ] ],
+					'banner_image_a' => [ 'label' => 'Banner — Top left photo',  'desktop' => [ 360, 360 ], 'mobile' => [ 180, 180 ] ],
+					'banner_image_b' => [ 'label' => 'Banner — Bottom left photo', 'desktop' => [ 362, 648 ], 'mobile' => [ 181, 324 ] ],
+					'banner_image_c' => [ 'label' => 'Banner — Right photo',   'desktop' => [ 617, 1052 ], 'mobile' => [ 308, 526 ] ],
 				],
 				],
 				'mission_statement' => [
