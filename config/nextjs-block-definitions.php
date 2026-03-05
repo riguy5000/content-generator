@@ -858,9 +858,12 @@ return [
 						'body_3'        => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Section 3 body text' ],
 					],
 					'image_slots' => [
-						'banner_1' => [ 'label' => 'Banner image 1', 'desktop' => [ 520, 400 ], 'mobile' => [ 375, 290 ] ],
-						'banner_2' => [ 'label' => 'Banner image 2', 'desktop' => [ 520, 400 ], 'mobile' => [ 375, 290 ] ],
-						'banner_3' => [ 'label' => 'Banner image 3', 'desktop' => [ 520, 400 ], 'mobile' => [ 375, 290 ] ],
+						'banner_1a' => [ 'label' => 'Section 1 — Left photo',  'desktop' => [ 361, 592 ], 'mobile' => [ 182, 295 ] ],
+						'banner_1b' => [ 'label' => 'Section 1 — Right photo', 'desktop' => [ 347, 562 ], 'mobile' => [ 182, 295 ] ],
+						'banner_2a' => [ 'label' => 'Section 2 — Left photo',  'desktop' => [ 353, 574 ], 'mobile' => [ 186, 305 ] ],
+						'banner_2b' => [ 'label' => 'Section 2 — Right photo', 'desktop' => [ 353, 574 ], 'mobile' => [ 180, 289 ] ],
+						'banner_3a' => [ 'label' => 'Section 3 — Left photo',  'desktop' => [ 361, 592 ], 'mobile' => [ 186, 305 ] ],
+						'banner_3b' => [ 'label' => 'Section 3 — Right photo', 'desktop' => [ 347, 562 ], 'mobile' => [ 180, 289 ] ],
 					],
 				],
 				'loves_us' => [
