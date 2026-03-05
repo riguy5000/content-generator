@@ -297,8 +297,9 @@ return [
 					'import_path' => '@/widgets/about-us/video-block',
 					'export_name' => 'VideoBlock',
 					'props'       => '',
-					'content_slots' => [
-						'video_url' => [ 'type' => 'text', 'max_length' => 500, 'mobile_max_length' => 500, 'ai_hint' => 'URL of the video file (mp4) to play' ],
+					'content_slots' => [],
+					'image_slots' => [
+						'video_url' => [ 'label' => 'Video file (mp4)', 'desktop' => [ 1920, 1080 ], 'mobile' => [ 375, 211 ] ],
 					],
 				],
 				'piece_mind' => [
