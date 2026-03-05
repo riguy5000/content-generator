@@ -493,9 +493,56 @@
 		}, '*' );
 	}
 
+	function sendTextOverridesToPreview() {
+		if ( ! previewIframe || ! previewIframe.contentWindow ) return;
+
+		var textOverrides = {};
+		sortableList.querySelectorAll( '.tb-override-panel' ).forEach( function ( panel ) {
+			var blockId = panel.dataset.block;
+			panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
+				var val = ( input.value || '' ).trim();
+				if ( val && val !== ( input.dataset.defaultText || '' ) ) {
+					if ( ! textOverrides[ blockId ] ) textOverrides[ blockId ] = {};
+					textOverrides[ blockId ][ input.dataset.slot ] = val;
+				}
+			} );
+		} );
+
+		previewIframe.contentWindow.postMessage( {
+			type: 'text-overrides',
+			data: textOverrides
+		}, '*' );
+	}
+
+	// Listen for slot default text from the preview iframe.
+	window.addEventListener( 'message', function ( e ) {
+		if ( ! e.data || e.data.type !== 'slot-defaults' ) return;
+		var defaults = e.data.data || {};
+		// Populate text fields that haven't been edited yet with default text from preview.
+		sortableList.querySelectorAll( '.tb-override-panel' ).forEach( function ( panel ) {
+			var blockId = panel.dataset.block;
+			if ( ! defaults[ blockId ] ) return;
+			panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
+				var slotName = input.dataset.slot;
+				var defaultText = defaults[ blockId ][ slotName ];
+				if ( defaultText && ! input.value ) {
+					input.value = defaultText;
+					input.dataset.defaultText = defaultText;
+					input.dataset.default = defaultText;
+				} else if ( defaultText && ! input.dataset.defaultText ) {
+					input.dataset.defaultText = defaultText;
+					input.dataset.default = defaultText;
+					// Update highlight state
+					input.classList.toggle( 'tb-override-changed', input.value !== defaultText );
+				}
+			} );
+		} );
+	} );
+
 	if ( previewIframe ) {
 		previewIframe.addEventListener( 'load', function () {
 			sendOverridesToPreview();
+			sendTextOverridesToPreview();
 		} );
 	}
 
@@ -898,7 +945,7 @@
 					} );
 				} );
 
-				// Text slot focus/blur → highlight in preview.
+				// Text slot focus/blur → highlight in preview, input → live text update.
 				panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
 					input.addEventListener( 'focus', function () {
 						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
@@ -911,6 +958,11 @@
 					input.addEventListener( 'blur', function () {
 						if ( ! previewIframe || ! previewIframe.contentWindow ) return;
 						previewIframe.contentWindow.postMessage( { type: 'unhighlight' }, '*' );
+					} );
+					var textDebounce;
+					input.addEventListener( 'input', function () {
+						clearTimeout( textDebounce );
+						textDebounce = setTimeout( sendTextOverridesToPreview, 300 );
 					} );
 				} );
 
@@ -943,9 +995,14 @@
 		var inputs = panel.querySelectorAll( '.tb-override-input[data-slot]' );
 		inputs.forEach( function ( input ) {
 			var slot = input.dataset.slot;
-			var key  = input.dataset.key;
+			var val  = ( input.value || '' ).trim();
+			var def  = ( input.dataset.defaultText || '' ).trim();
 			if ( ! override.content_slots[ slot ] ) override.content_slots[ slot ] = {};
-			override.content_slots[ slot ][ key ] = input.value;
+			// Store the display text — if different from default, it's a custom override
+			override.content_slots[ slot ].text = val;
+			if ( val !== def ) {
+				override.content_slots[ slot ].custom = true;
+			}
 		} );
 
 		// Collect image slot URL overrides.
