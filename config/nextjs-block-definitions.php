@@ -42,6 +42,7 @@ return [
 					'heading'     => [ 'type' => 'text',     'max_length' => 60,  'mobile_max_length' => 44,  'ai_hint' => 'Hero headline about the jeweler' ],
 					'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief tagline about the business' ],
 					'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Learn More"' ],
+					'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL like "/about" or "/contact"' ],
 				],
 					'image_slots' => [
 						'hero_background' => [ 'label' => 'Hero background',  'desktop' => [ 508, 635 ], 'mobile' => [ 400, 500 ] ],
@@ -57,6 +58,7 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Section heading about the jeweler' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 330, 'mobile_max_length' => 275, 'ai_hint' => 'Company story paragraph highlighting expertise, family heritage, and trust' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Learn More" or "Our Story"' ],
+						'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL like "/about" or "/contact"' ],
 					],
 					'image_slots' => [
 						'icon_1' => [ 'label' => 'Icon 1', 'desktop' => [ 66, 66 ], 'mobile' => [ 48, 48 ] ],
@@ -173,6 +175,7 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Compelling heading about designing your own ring' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief description of the custom design experience' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Start Designing"' ],
+						'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL like "/custom" or "/rings"' ],
 					],
 					'image_slots' => [
 						'illustration' => [ 'label' => 'Illustration', 'desktop' => [ 400, 400 ], 'mobile' => [ 300, 300 ] ],
@@ -286,6 +289,7 @@ return [
 					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Founders section heading' ],
 					'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Quote about the founders and their craft' ],
 					'cta_text'    => [ 'type' => 'text',     'max_length' => 30,  'mobile_max_length' => 25,  'ai_hint' => 'CTA button text' ],
+					'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL' ],
 				],
 				'image_slots' => [
 					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 600, 600 ], 'mobile' => [ 375, 375 ] ],
@@ -441,6 +445,7 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about finding the perfect diamond' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Guide text about selecting the right diamond' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text' ],
+						'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL' ],
 					],
 				],
 				'diamonds_price' => [
@@ -484,6 +489,7 @@ return [
 					'content_slots' => [
 						'heading'  => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'CTA heading for shopping engagement rings' ],
 						'cta_text' => [ 'type' => 'text', 'max_length' => 25, 'mobile_max_length' => 22, 'ai_hint' => 'Button text like "Shop Now" or "Browse Collection"' ],
+						'cta_link' => [ 'type' => 'text', 'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL like "/rings" or "/shop"' ],
 					],
 				],
 			],
@@ -502,6 +508,7 @@ return [
 					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about why choose custom jewelry' ],
 					'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Quote about custom design philosophy' ],
 					'cta_text'    => [ 'type' => 'text',     'max_length' => 30,  'mobile_max_length' => 25,  'ai_hint' => 'CTA button text' ],
+					'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL' ],
 				],
 				'image_slots' => [
 					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 600, 600 ], 'mobile' => [ 375, 375 ] ],
@@ -712,6 +719,7 @@ return [
 					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about custom ring design' ],
 					'description' => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Text about creating a custom ring' ],
 					'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Start Your Design"' ],
+					'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL like "/custom"' ],
 				],
 					'image_slots' => [
 						'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 710, 500 ], 'mobile' => [ 375, 264 ] ],
@@ -773,6 +781,7 @@ return [
 						'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading inviting to book an appointment' ],
 						'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Text about the in-store consultation experience' ],
 						'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'Button text like "Book Now" or "Schedule Visit"' ],
+						'cta_link'    => [ 'type' => 'text',     'max_length' => 200, 'mobile_max_length' => 200, 'ai_hint' => 'Button destination URL like "/contact" or "/appointments"' ],
 					],
 					'image_slots' => [
 						'banner_image' => [ 'label' => 'Banner image',  'desktop' => [ 720, 636 ], 'mobile' => [ 375, 331 ] ],
