@@ -514,29 +514,31 @@
 		}, '*' );
 	}
 
+	// Cache slot default text from preview so it can be applied when panels open later.
+	var cachedSlotDefaults = {};
+
+	function applySlotDefaultsToPanel( panel ) {
+		var blockId = panel.dataset.block;
+		if ( ! cachedSlotDefaults[ blockId ] ) return;
+		panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
+			var slotName = input.dataset.slot;
+			var defaultText = cachedSlotDefaults[ blockId ][ slotName ];
+			if ( ! defaultText ) return;
+			input.dataset.defaultText = defaultText;
+			input.dataset.default = defaultText;
+			if ( ! input.value ) {
+				input.value = defaultText;
+			}
+			input.classList.toggle( 'tb-override-changed', input.value !== defaultText );
+		} );
+	}
+
 	// Listen for slot default text from the preview iframe.
 	window.addEventListener( 'message', function ( e ) {
 		if ( ! e.data || e.data.type !== 'slot-defaults' ) return;
-		var defaults = e.data.data || {};
-		// Populate text fields that haven't been edited yet with default text from preview.
-		sortableList.querySelectorAll( '.tb-override-panel' ).forEach( function ( panel ) {
-			var blockId = panel.dataset.block;
-			if ( ! defaults[ blockId ] ) return;
-			panel.querySelectorAll( '.tb-override-input[data-slot]' ).forEach( function ( input ) {
-				var slotName = input.dataset.slot;
-				var defaultText = defaults[ blockId ][ slotName ];
-				if ( defaultText && ! input.value ) {
-					input.value = defaultText;
-					input.dataset.defaultText = defaultText;
-					input.dataset.default = defaultText;
-				} else if ( defaultText && ! input.dataset.defaultText ) {
-					input.dataset.defaultText = defaultText;
-					input.dataset.default = defaultText;
-					// Update highlight state
-					input.classList.toggle( 'tb-override-changed', input.value !== defaultText );
-				}
-			} );
-		} );
+		cachedSlotDefaults = e.data.data || {};
+		// Apply to any already-open panels.
+		sortableList.querySelectorAll( '.tb-override-panel' ).forEach( applySlotDefaultsToPanel );
 	} );
 
 	if ( previewIframe ) {
@@ -981,6 +983,9 @@
 						previewIframe.contentWindow.postMessage( { type: 'unhighlight' }, '*' );
 					} );
 				} );
+
+				// Apply cached slot defaults from preview to populate text fields.
+				applySlotDefaultsToPanel( panel );
 			} );
 	}
 
