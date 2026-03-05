@@ -530,8 +530,13 @@ return [
 					'export_name' => 'CraftsManship',
 					'props'       => '',
 					'content_slots' => [
-					'heading' => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'Heading about craftsmanship showcase' ],
-				],
+						'heading' => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'Heading about craftsmanship showcase' ],
+					],
+					'image_slots' => [
+						'slide_image_1' => [ 'label' => 'Slide 1 image', 'desktop' => [ 520, 650 ], 'mobile' => [ 300, 375 ] ],
+						'slide_image_2' => [ 'label' => 'Slide 2 image', 'desktop' => [ 520, 650 ], 'mobile' => [ 300, 375 ] ],
+						'slide_image_3' => [ 'label' => 'Slide 3 image', 'desktop' => [ 520, 650 ], 'mobile' => [ 300, 375 ] ],
+					],
 				],
 				'process_section' => [
 					'label'       => __( 'Design Process', 'seo-generator' ),
