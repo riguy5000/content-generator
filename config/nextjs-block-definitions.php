@@ -38,7 +38,11 @@ return [
 					'import_path' => '@widgets/hero-slider',
 					'export_name' => 'HeroSlider',
 					'props'       => " page='default'",
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 60,  'mobile_max_length' => 44,  'ai_hint' => 'Hero headline about the jeweler' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief tagline about the business' ],
+					'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Learn More"' ],
+				],
 					'image_slots' => [
 						'hero_background' => [ 'label' => 'Hero background',  'desktop' => [ 508, 635 ], 'mobile' => [ 400, 500 ] ],
 						'accent_image_1'  => [ 'label' => 'Accent image 1',   'desktop' => [ 150, 150 ], 'mobile' => null ],
@@ -91,7 +95,10 @@ return [
 					'import_path' => '@widgets/shop-categories',
 					'export_name' => 'ShopCategories',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Section heading for shop categories' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 150, 'mobile_max_length' => 120, 'ai_hint' => 'Brief text about exploring handcrafted jewelry' ],
+				],
 					'image_slots' => [
 						'category_card_1' => [ 'label' => 'Category card 1', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
 						'category_card_2' => [ 'label' => 'Category card 2', 'desktop' => [ 300, 400 ], 'mobile' => [ 280, 370 ] ],
@@ -106,7 +113,10 @@ return [
 					'import_path' => '@widgets/new-collection',
 					'export_name' => 'NewCollection',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Collection name or heading' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Product description for featured collection piece' ],
+				],
 					'image_slots' => [
 						'product_image' => [ 'label' => 'Product image', 'desktop' => [ 872, 872 ], 'mobile' => [ 375, 375 ] ],
 					],
@@ -169,7 +179,10 @@ return [
 					'import_path' => '@widgets/intro-gallery',
 					'export_name' => 'IntroGallery',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Gallery section heading' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Text inviting followers to engage on social media' ],
+				],
 				],
 				'we_here' => [
 					'label'       => __( "We're Here For You", 'seo-generator' ),
@@ -202,7 +215,13 @@ return [
 					'import_path' => '@/widgets/hero-slider',
 					'export_name' => 'HeroSlider',
 					'props'       => " page='about' className='-mt-[5.75rem] md:-mt-[6.75rem] lg:-mt-[7.25rem]'",
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'    => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'About page hero heading' ],
+					'subheading' => [ 'type' => 'textarea', 'max_length' => 220, 'mobile_max_length' => 176, 'ai_hint' => 'Brief intro about the founders and business' ],
+				],
+				'image_slots' => [
+					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 632, 800 ], 'mobile' => [ 375, 475 ] ],
+				],
 				],
 				'mission_statement' => [
 					'label'       => __( 'Mission Statement', 'seo-generator' ),
@@ -210,7 +229,11 @@ return [
 					'import_path' => '@/widgets/about-us/mission-statement',
 					'export_name' => 'MissionStatement',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Mission statement heading' ],
+					'mission'     => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Core mission statement paragraph' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Extended mission description about the jewelry experience' ],
+				],
 				],
 				'why_custom_founders' => [
 					'label'       => __( 'Meet the Founders', 'seo-generator' ),
@@ -218,7 +241,14 @@ return [
 					'import_path' => '@/widgets/custom-page/why-custom/WhyCustom',
 					'export_name' => 'WhyCustom',
 					'props'       => " titlePart='THE ' titleAccent='FOUNDERS' title='MEET '",
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Founders section heading' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Quote about the founders and their craft' ],
+					'cta_text'    => [ 'type' => 'text',     'max_length' => 30,  'mobile_max_length' => 25,  'ai_hint' => 'CTA button text' ],
+				],
+				'image_slots' => [
+					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 600, 600 ], 'mobile' => [ 375, 375 ] ],
+				],
 				],
 				'video_block' => [
 					'label'       => __( 'Video Block', 'seo-generator' ),
@@ -226,7 +256,9 @@ return [
 					'import_path' => '@/widgets/about-us/video-block',
 					'export_name' => 'VideoBlock',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading' => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'Video section heading' ],
+				],
 				],
 				'piece_mind' => [
 					'label'       => __( 'Piece of Mind', 'seo-generator' ),
@@ -413,7 +445,14 @@ return [
 					'import_path' => '@/widgets/custom-page/why-custom/WhyCustom',
 					'export_name' => 'WhyCustom',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about why choose custom jewelry' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Quote about custom design philosophy' ],
+					'cta_text'    => [ 'type' => 'text',     'max_length' => 30,  'mobile_max_length' => 25,  'ai_hint' => 'CTA button text' ],
+				],
+				'image_slots' => [
+					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 600, 600 ], 'mobile' => [ 375, 375 ] ],
+				],
 				],
 				'bravo_difference' => [
 					'label'       => __( 'The Bravo Difference', 'seo-generator' ),
@@ -437,7 +476,9 @@ return [
 					'import_path' => '@/widgets/custom-page/crafts-manship',
 					'export_name' => 'CraftsManship',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading' => [ 'type' => 'text', 'max_length' => 55, 'mobile_max_length' => 44, 'ai_hint' => 'Heading about craftsmanship showcase' ],
+				],
 				],
 				'process_section' => [
 					'label'       => __( 'Design Process', 'seo-generator' ),
@@ -584,7 +625,13 @@ return [
 					'import_path' => '@/widgets/engagement-rings/complete-experience',
 					'export_name' => 'CompleteExperience',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 60,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about the complete ring experience' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Text about the full experience beyond just a ring' ],
+				],
+				'image_slots' => [
+					'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 600, 600 ], 'mobile' => [ 375, 375 ] ],
+				],
 				],
 				'currently_trending' => [
 					'label'       => __( 'Currently Trending', 'seo-generator' ),
@@ -603,7 +650,11 @@ return [
 					'import_path' => '@/widgets/engagement-rings/custom-design',
 					'export_name' => 'CustomDesign',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 55,  'mobile_max_length' => 44,  'ai_hint' => 'Heading about custom ring design' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 275, 'mobile_max_length' => 220, 'ai_hint' => 'Text about creating a custom ring' ],
+					'cta_text'    => [ 'type' => 'text',     'max_length' => 25,  'mobile_max_length' => 22,  'ai_hint' => 'CTA button text like "Start Your Design"' ],
+				],
 					'image_slots' => [
 						'banner_image' => [ 'label' => 'Banner image', 'desktop' => [ 710, 500 ], 'mobile' => [ 375, 264 ] ],
 						'step_icon_1'  => [ 'label' => 'Step icon 1',  'desktop' => [ 48, 48 ],   'mobile' => [ 36, 36 ] ],
@@ -671,7 +722,9 @@ return [
 					'import_path' => '@/widgets/engagement-rings/bravo-faq',
 					'export_name' => 'BravoFAQ',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading' => [ 'type' => 'text', 'max_length' => 30, 'mobile_max_length' => 25, 'ai_hint' => 'FAQ section heading' ],
+				],
 				],
 			],
 		],
@@ -704,7 +757,15 @@ return [
 					'import_path' => '@/widgets/contacts-page/discover',
 					'export_name' => 'Discover',
 					'props'       => '',
-					'content_slots' => [],
+					'content_slots' => [
+					'heading'     => [ 'type' => 'text',     'max_length' => 60,  'mobile_max_length' => 44,  'ai_hint' => 'Section heading about what makes this jeweler unique' ],
+					'description' => [ 'type' => 'textarea', 'max_length' => 355, 'mobile_max_length' => 275, 'ai_hint' => 'Text about community service and personalized experience' ],
+				],
+				'image_slots' => [
+					'banner_1' => [ 'label' => 'Banner image 1', 'desktop' => [ 520, 400 ], 'mobile' => [ 375, 290 ] ],
+					'banner_2' => [ 'label' => 'Banner image 2', 'desktop' => [ 520, 400 ], 'mobile' => [ 375, 290 ] ],
+					'banner_3' => [ 'label' => 'Banner image 3', 'desktop' => [ 520, 400 ], 'mobile' => [ 375, 290 ] ],
+				],
 				],
 				'loves_us' => [
 					'label'       => __( 'Loves Us', 'seo-generator' ),
