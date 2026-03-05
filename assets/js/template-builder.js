@@ -827,28 +827,17 @@
 						var slot = slots[ slotName ];
 						var defSlot = defaultSlots[ slotName ] || {};
 
-						function fieldClass( key ) {
-							var cur = String( slot[ key ] || '' );
-							var def = String( defSlot[ key ] || '' );
-							return cur !== def ? ' tb-override-changed' : '';
-						}
+						var curPrompt = slot.ai_hint || '';
+						var defPrompt = defSlot.ai_hint || '';
+						var promptChanged = curPrompt !== defPrompt ? ' tb-override-changed' : '';
+						var isTextarea = slot.type === 'textarea';
 
-						html += '<div class="tb-override-slot">' +
+						html += '<div class="tb-override-slot tb-override-slot-prompt">' +
 							'<label class="tb-override-slot-label">' + esc( slotName ) + '</label>' +
-							'<div class="tb-override-fields">' +
-								'<label><small>Max Length</small>' +
-									'<input type="number" class="tb-override-input' + fieldClass( 'max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="max_length" data-default="' + ( defSlot.max_length || '' ) + '" value="' + ( slot.max_length || '' ) + '">' +
-								'</label>' +
-								'<label><small>Mobile Max</small>' +
-									'<input type="number" class="tb-override-input' + fieldClass( 'mobile_max_length' ) + '" data-slot="' + esc( slotName ) + '" data-key="mobile_max_length" data-default="' + ( defSlot.mobile_max_length || '' ) + '" value="' + ( slot.mobile_max_length || '' ) + '">' +
-								'</label>' +
-								'<label><small>Over Limit</small>' +
-									'<select class="tb-override-input' + fieldClass( 'over_limit_action' ) + '" data-slot="' + esc( slotName ) + '" data-key="over_limit_action" data-default="' + ( defSlot.over_limit_action || 'truncate' ) + '">' +
-										'<option value="truncate"' + ( slot.over_limit_action === 'truncate' ? ' selected' : '' ) + '>Truncate</option>' +
-										'<option value="flag"' + ( slot.over_limit_action === 'flag' ? ' selected' : '' ) + '>Flag</option>' +
-									'</select>' +
-								'</label>' +
-							'</div>' +
+							( isTextarea
+								? '<textarea class="tb-override-input tb-override-prompt-input' + promptChanged + '" data-slot="' + esc( slotName ) + '" data-key="ai_hint" data-default="' + esc( defPrompt ) + '" rows="2" placeholder="Prompt for this field...">' + esc( curPrompt ) + '</textarea>'
+								: '<input type="text" class="tb-override-input tb-override-prompt-input' + promptChanged + '" data-slot="' + esc( slotName ) + '" data-key="ai_hint" data-default="' + esc( defPrompt ) + '" value="' + esc( curPrompt ) + '" placeholder="Prompt for this field...">'
+							) +
 						'</div>';
 					}
 					html += '</div>';
@@ -956,8 +945,7 @@
 			var slot = input.dataset.slot;
 			var key  = input.dataset.key;
 			if ( ! override.content_slots[ slot ] ) override.content_slots[ slot ] = {};
-			var val = input.type === 'number' ? parseInt( input.value, 10 ) || 0 : input.value;
-			override.content_slots[ slot ][ key ] = val;
+			override.content_slots[ slot ][ key ] = input.value;
 		} );
 
 		// Collect image slot URL overrides.
